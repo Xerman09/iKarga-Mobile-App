@@ -234,7 +234,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
 
-* [ ] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
+* [x] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
 
 * [ ] Add searchable filter sheet: Fuel Grade, Radius, 24/7 Open, Payment Methods, and Amenities (debounce search inputs by `300ms`). *(Commit upon completion)*
 
