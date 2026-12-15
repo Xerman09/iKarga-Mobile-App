@@ -51,6 +51,8 @@ jobs:
 
       - name: Build optimized arm64-v8a Release APK
         working-directory: android
+        env:
+          EXPO_PUBLIC_API_URL: https://ikarga.usintellix.com/api/v1
         run: ./gradlew :app:assembleRelease --no-daemon
 
       - name: Locate built APK

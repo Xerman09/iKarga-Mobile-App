@@ -10,7 +10,7 @@ import {
   UserProfile,
 } from '../types/api';
 
-const DEFAULT_API_BASE = 'http://localhost:8000/api/v1';
+const DEFAULT_API_BASE = 'https://ikarga.usintellix.com/api/v1';
 
 export function getApiBaseUrl(): string {
   const configured = process.env.EXPO_PUBLIC_API_URL;
