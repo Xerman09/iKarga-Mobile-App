@@ -226,7 +226,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build Login, Register (with explicit opt-in consent checkboxes), and Profile Settings screens connected to `/api/v1/auth/*` and `/api/v1/me/preferences`. *(Commit upon completion)*
 
-* [ ] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
+* [x] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
 
 * [ ] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
 
