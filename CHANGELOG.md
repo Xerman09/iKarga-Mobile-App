@@ -2,6 +2,13 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.0] - 2026-12-15
+
+### Added
+- Added accessible RA 10173 Privacy Policy, Terms of Service, Refund Policy, and Cookie & Storage Policy viewer (`LegalDocumentsSection`, `src/data/legalDocuments.ts`) with DPO contact (`dpo@ikarga.ph`) in `ProfileSettingsScreen`.
+- Added self-serve **Delete My Account & Data** confirmation workflow in `ProfileSettingsScreen` connected to `DELETE /api/v1/me` PII anonymization and token revocation.
+- Added Maestro E2E flows (`.maestro/onboarding_and_nearby.yaml`, `.maestro/photo_report_and_offline.yaml`) and Jest legal/privacy verification tests (`src/__tests__/legalAndE2eFlows.test.tsx`, 6 suites / 17 tests passing).
+
 ## [0.6.0] - 2026-12-15
 
 ### Added

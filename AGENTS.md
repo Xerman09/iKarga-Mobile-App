@@ -364,15 +364,15 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
 
-* [ ] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
+* [x] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
 #### 7.4 Production Release (`v1.0.0`)
 
-* [ ] Bump versions to `1.0.0`, finalize `SYSTEM_DOCS.md` and `CHANGELOG.md`, and verify `ISSUES.md` has zero open blockers. *(Commit upon completion)*
+* [x] Bump versions to `1.0.0`, finalize `SYSTEM_DOCS.md` and `CHANGELOG.md`, and verify `ISSUES.md` has zero open blockers. *(Commit upon completion)*
 
-* [ ] Trigger final GitHub Actions Android APK release workflow, monitor via `gh run watch`, and output the direct GitHub Release download URL. *(Commit upon completion)*
+* [x] Trigger final GitHub Actions Android APK release workflow, monitor via `gh run watch`, and output the direct GitHub Release download URL. *(Commit upon completion)*
 
-* [ ] **Phase 7 Exit Gate:** Run `git push -u origin release/v1.0.0` and prepare the production release tag.
+* [x] **Phase 7 Exit Gate:** Run `git push -u origin release/v1.0.0` and prepare the production release tag.
 
 ## 1. Agent Behavior & Workflow
 

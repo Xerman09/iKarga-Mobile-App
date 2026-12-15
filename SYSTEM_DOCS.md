@@ -1,7 +1,7 @@
 # iKarga — Driver Mobile App System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.6.0`
+**Current Version:** `1.0.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Mobile-App`
 
 ## 1. Architecture Overview
@@ -49,7 +49,13 @@ Configured via Expo config plugin `plugins/withAndroidReleaseOptimization.js` an
   - `src/services/offlineRefuelQueue.ts` queues offline refuels and auto-syncs with exponential backoff.
   - `src/components/OtaUpdateBanner.tsx` handles in-app OTA downloads and `Updates.reloadAsync()` without external browser redirects.
 
-## 6. Quality Gates
+## 6. RA 10173 Legal Compliance, Account Erasure & Maestro E2E (`v1.0.0`)
+
+- **Legal Policies (`src/components/LegalDocumentsSection.tsx`, `src/data/legalDocuments.ts`):** Accessible in-app viewer for Privacy Policy (RA 10173 + DPO `dpo@ikarga.ph`), Terms of Service, Refund Policy, and Cookie & Storage Policy.
+- **Self-Serve Account Erasure (`src/screens/ProfileSettingsScreen.tsx`):** Confirmation-guarded `Delete My Account & Data` flow invoking backend PII anonymization and token revocation.
+- **Maestro E2E Suite (`.maestro/`):** `onboarding_and_nearby.yaml` and `photo_report_and_offline.yaml` covering onboarding, lowest-price nearby search, filters, photo submission, offline cache fallback, and RA 10173 settings.
+
+## 7. Quality Gates
 
 ```bash
 npm run lint
