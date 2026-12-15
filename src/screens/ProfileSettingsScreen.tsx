@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { LogOut, Moon, Save, Sun } from 'lucide-react-native';
 import { DriverRewardsCard } from '../components/DriverRewardsCard';
+import { LegalDocumentsSection } from '../components/LegalDocumentsSection';
 import { SafeScreen, SearchablePicker } from '../components/ui';
 import { useTheme } from '../theme/ThemeContext';
 import {
@@ -173,6 +174,8 @@ export function ProfileSettingsScreen({
           <Text style={[styles.logoutText, { color: colors.statusDanger }]}>Sign Out</Text>
         </Pressable>
       </View>
+
+      <LegalDocumentsSection />
     </SafeScreen>
   );
 }

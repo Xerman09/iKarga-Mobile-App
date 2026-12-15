@@ -304,37 +304,37 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.1 Fleet Onboarding & Multi-Vehicle Savings Dashboard (`iKarga-Landing-Page`)
 
-* [ ] Build authenticated `/fleet` portal (scoped to `fleet_manager` + MFA required). *(Commit upon completion)*
+* [x] Build authenticated `/fleet` portal (scoped to `fleet_manager` + MFA required). *(Commit upon completion)*
 
-* [ ] Implement Vehicle CRUD (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`). *(Commit upon completion)*
+* [x] Implement Vehicle CRUD (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`). *(Commit upon completion)*
 
-* [ ] Build **Multi-Vehicle Savings Dashboard** aggregating actual spend vs. city baseline spend per unit and across the entire fleet (10 to 500+ units). *(Commit upon completion)*
+* [x] Build **Multi-Vehicle Savings Dashboard** aggregating actual spend vs. city baseline spend per unit and across the entire fleet (10 to 500+ units). *(Commit upon completion)*
 
 #### 6.2 Route-Aligned Station Whitelisting & Anomaly Alerts (`iKarga-Landing-Page`)
 
-* [ ] Build **Route Corridor Whitelisting**: let operators pin approved, lowest-cost stations along fixed PUV franchises or delivery routes and push them to assigned drivers' mobile apps. *(Commit upon completion)*
+* [x] Build **Route Corridor Whitelisting**: let operators pin approved, lowest-cost stations along fixed PUV franchises or delivery routes and push them to assigned drivers' mobile apps. *(Commit upon completion)*
 
-* [ ] Build `DetectFuelAnomalyJob` flagging abnormal refuel frequency, off-route refueling outside whitelisted stations, or sudden `km/L` efficiency drops (`--status-danger`). *(Commit upon completion)*
+* [x] Build `DetectFuelAnomalyJob` flagging abnormal refuel frequency, off-route refueling outside whitelisted stations, or sudden `km/L` efficiency drops (`--status-danger`). *(Commit upon completion)*
 
 #### 6.3 Digital Fuel Allowances, Liquidation & Exports (`iKarga-Landing-Page`)
 
-* [ ] Build **Fuel Allowance & Receipt Liquidation** module (prepaid voucher codes or photo-receipt approval workflow). *(Commit upon completion)*
+* [x] Build **Fuel Allowance & Receipt Liquidation** module (prepaid voucher codes or photo-receipt approval workflow). *(Commit upon completion)*
 
-* [ ] Enforce mandatory `Idempotency-Key` header on all allowance disbursement and liquidation mutation endpoints. *(Commit upon completion)*
+* [x] Enforce mandatory `Idempotency-Key` header on all allowance disbursement and liquidation mutation endpoints. *(Commit upon completion)*
 
-* [ ] Build exportable weekly/monthly **PDF and CSV** financial audit reports (queued generation for large fleets). *(Commit upon completion)*
+* [x] Build exportable weekly/monthly **PDF and CSV** financial audit reports (queued generation for large fleets). *(Commit upon completion)*
 
 #### 6.4 Institutional & Pilot Evaluation Module (`iKarga-Landing-Page`)
 
-* [ ] Build `/pilot` analytics workspace (scoped to `pilot_viewer` & `super_admin`) for structured 30-, 60-, and 90-day pilot programs with transport cooperatives or DOTr/LGU partners. *(Commit upon completion)*
+* [x] Build `/pilot` analytics workspace (scoped to `pilot_viewer` & `super_admin`) for structured 30-, 60-, and 90-day pilot programs with transport cooperatives or DOTr/LGU partners. *(Commit upon completion)*
 
-* [ ] Implement **Anonymized Regional Price Transparency Heatmaps** displaying city/corridor price spreads without exposing individual driver PII. *(Commit upon completion)*
+* [x] Implement **Anonymized Regional Price Transparency Heatmaps** displaying city/corridor price spreads without exposing individual driver PII. *(Commit upon completion)*
 
 #### 6.5 Phase 6 Testing
 
-* [ ] Write Pest tests verifying strict multi-tenant fleet isolation, idempotent financial ledgers, anomaly detection rules, and CSV/PDF exports. *(Commit upon completion)*
+* [x] Write Pest tests verifying strict multi-tenant fleet isolation, idempotent financial ledgers, anomaly detection rules, and CSV/PDF exports. *(Commit upon completion)*
 
-* [ ] **Phase 6 Exit Gate:** All tests pass, zero N+1 queries verified on fleet dashboards, commit `v0.7.0`, and run `git push -u origin feat/phase-6-fleet-and-pilot`.
+* [x] **Phase 6 Exit Gate:** All tests pass, zero N+1 queries verified on fleet dashboards, commit `v0.7.0`, and run `git push -u origin feat/phase-6-fleet-and-pilot`.
 
 ### Phase 7: Security Hardening, Legal Compliance, E2E QA & Production Release (`v1.0.0`)
 
@@ -342,7 +342,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 7.1 Legal, Privacy & RA 10173 Compliance (Both Repos)
 
-* [ ] Publish accessible Privacy Policy, Terms of Service, Refund Policy, and Cookie Policy pages in both Web and Mobile settings. *(Commit upon completion)*
+* [x] Publish accessible Privacy Policy, Terms of Service, Refund Policy, and Cookie Policy pages in both Web and Mobile settings. *(Commit upon completion)*
 
 * [ ] Add web cookie consent banner, NPC-compliant Data Privacy notices (with DPO contact details), explicit opt-in checkboxes, and working one-click email unsubscribe links. *(Commit upon completion)*
 
