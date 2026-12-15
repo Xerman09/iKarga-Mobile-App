@@ -34,35 +34,35 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 0.1 Laravel 13 Core Setup (`iKarga-Landing-Page`)
 
-* [ ] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
+* [x] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
 
-* [ ] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
+* [x] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
 
-* [ ] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
+* [x] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
 
-* [ ] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
+* [x] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
 
-* [ ] Create `.env.example` with dummy placeholders (`DB_CONNECTION=pgsql`, `REDIS_HOST`, `GOOGLE_MAPS_API_KEY`, `GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `SENTRY_DSN`). *(Commit upon completion)*
+* [x] Create `.env.example` with dummy placeholders (`DB_CONNECTION=pgsql`, `REDIS_HOST`, `GOOGLE_MAPS_API_KEY`, `GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `SENTRY_DSN`). *(Commit upon completion)*
 
-* [ ] Create `GET /api/health` returning HTTP 200 JSON verifying PostgreSQL, Redis cache, and queue connectivity. *(Commit upon completion)*
+* [x] Create `GET /api/health` returning HTTP 200 JSON verifying PostgreSQL, Redis cache, and queue connectivity. *(Commit upon completion)*
 
 #### 0.2 USIntellix Blue Design System & Base Layouts (`iKarga-Landing-Page`)
 
-* [ ] Define all USIntellix Blue semantic CSS variables (Section 3) for **Universal Light & Dark Mode** in `resources/css/app.css`. *(Commit upon completion)*
+* [x] Define all USIntellix Blue semantic CSS variables (Section 3) for **Universal Light & Dark Mode** in `resources/css/app.css`. *(Commit upon completion)*
 
-* [ ] Configure typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates). *(Commit upon completion)*
+* [x] Configure typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates). *(Commit upon completion)*
 
 * [ ] Build reusable Blade/Livewire base components:
 
-  * [ ] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
+  * [x] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
 
-  * [ ] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
+  * [x] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
 
-  * [ ] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
+  * [x] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
 
 #### 0.3 Expo Mobile App Bootstrap (`iKarga-Mobile-App`)
 
-* [ ] Initialize Expo (SDK 58, TypeScript) with `react-native-safe-area-context`, `expo-updates`, `expo-secure-store`, `lucide-react-native`, ESLint, and Jest. *(Commit upon completion)*
+* [x] Initialize Expo (SDK 58, TypeScript) with `react-native-safe-area-context`, `expo-updates`, `expo-secure-store`, `lucide-react-native`, ESLint, and Jest. *(Commit upon completion)*
 
 * [ ] Wrap root layout in `<SafeAreaProvider>` and implement the shared USIntellix Blue Light/Dark theme context. *(Commit upon completion)*
 
