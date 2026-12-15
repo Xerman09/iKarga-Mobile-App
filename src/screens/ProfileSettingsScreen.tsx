@@ -1,9 +1,15 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { LogOut, Moon, Save, Sun } from 'lucide-react-native';
+import { DriverRewardsCard } from '../components/DriverRewardsCard';
 import { SafeScreen, SearchablePicker } from '../components/ui';
 import { useTheme } from '../theme/ThemeContext';
-import { CurrencyCode, FuelGrade, UserProfile } from '../types/api';
+import {
+  ContributionHistoryItem,
+  CurrencyCode,
+  FuelGrade,
+  UserProfile,
+} from '../types/api';
 
 const TIMEZONE_OPTIONS = [
   { label: 'Asia/Manila (UTC+8)', value: 'Asia/Manila' },
@@ -31,6 +37,8 @@ const FUEL_GRADE_OPTIONS = [
 
 export interface ProfileSettingsScreenProps {
   user: UserProfile;
+  rewardPoints?: number;
+  contributions?: ContributionHistoryItem[];
   onSavePreferences: (prefs: {
     timezone: string;
     currency: CurrencyCode;
@@ -41,6 +49,8 @@ export interface ProfileSettingsScreenProps {
 
 export function ProfileSettingsScreen({
   user,
+  rewardPoints,
+  contributions = [],
   onSavePreferences,
   onLogout,
 }: ProfileSettingsScreenProps) {
@@ -72,6 +82,12 @@ export function ProfileSettingsScreen({
 
   return (
     <SafeScreen scrollable contentContainerStyle={styles.container}>
+      <DriverRewardsCard
+        rewardPoints={rewardPoints ?? user.reward_points ?? 0}
+        contributions={contributions}
+        timezone={timezone}
+      />
+
       <View
         style={[
           styles.card,
@@ -164,6 +180,7 @@ export function ProfileSettingsScreen({
 const styles = StyleSheet.create({
   container: {
     padding: 16,
+    gap: 14,
   },
   card: {
     borderRadius: 16,

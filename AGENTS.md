@@ -274,7 +274,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Add **"Report / Snap Price Board"** flow allowing drivers to enter manual prices or capture a photo of a roadside price pylon or fuel receipt (queued offline if disconnected). *(Commit upon completion)*
 
-* [ ] Display driver reward points balance and contribution history. *(Commit upon completion)*
+* [x] Display driver reward points balance and contribution history. *(Commit upon completion)*
 
 #### 5.2 Laravel 13 AI SDK (Gemini OCR) Async Pipeline (`iKarga-Landing-Page`)
 
