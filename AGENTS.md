@@ -34,53 +34,53 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 0.1 Laravel 13 Core Setup (`iKarga-Landing-Page`)
 
-* [ ] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
+* [x] Initialize Laravel 13 (PHP 8.3+) with Vite, Tailwind CSS, Livewire 3, and `blade-lucide-icons`. *(Commit upon completion)*
 
-* [ ] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
+* [x] Install dev quality tools: `laravel/pint`, `larastan/larastan`, and `pestphp/pest`. *(Commit upon completion)*
 
-* [ ] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
+* [x] Set `'timezone' => 'Asia/Manila'` in `config/app.php`. *(Commit upon completion)*
 
-* [ ] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
+* [x] Configure strict `.gitignore` (excluding `.env`, `.env.local`, `/vendor`, `/node_modules`, `/public/build`, `/public/hot`, `/storage/*.key`). *(Commit upon completion)*
 
-* [ ] Create `.env.example` with dummy placeholders (`DB_CONNECTION=pgsql`, `REDIS_HOST`, `GOOGLE_MAPS_API_KEY`, `GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `SENTRY_DSN`). *(Commit upon completion)*
+* [x] Create `.env.example` with dummy placeholders (`DB_CONNECTION=pgsql`, `REDIS_HOST`, `GOOGLE_MAPS_API_KEY`, `GEMINI_API_KEY`, `TURNSTILE_SECRET_KEY`, `SENTRY_DSN`). *(Commit upon completion)*
 
-* [ ] Create `GET /api/health` returning HTTP 200 JSON verifying PostgreSQL, Redis cache, and queue connectivity. *(Commit upon completion)*
+* [x] Create `GET /api/health` returning HTTP 200 JSON verifying PostgreSQL, Redis cache, and queue connectivity. *(Commit upon completion)*
 
 #### 0.2 USIntellix Blue Design System & Base Layouts (`iKarga-Landing-Page`)
 
-* [ ] Define all USIntellix Blue semantic CSS variables (Section 3) for **Universal Light & Dark Mode** in `resources/css/app.css`. *(Commit upon completion)*
+* [x] Define all USIntellix Blue semantic CSS variables (Section 3) for **Universal Light & Dark Mode** in `resources/css/app.css`. *(Commit upon completion)*
 
-* [ ] Configure typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates). *(Commit upon completion)*
+* [x] Configure typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates). *(Commit upon completion)*
 
-* [ ] Build reusable Blade/Livewire base components:
+* [x] Build reusable Blade/Livewire base components:
 
-  * [ ] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
+  * [x] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
 
-  * [ ] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
+  * [x] Searchable dropdown/select component (embedded filter input). *(Commit upon completion)*
 
-  * [ ] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
+  * [x] Standard UI state components: Skeleton Loader, Empty State (with CTA), and Error State (with Retry button). *(Commit upon completion)*
 
 #### 0.3 Expo Mobile App Bootstrap (`iKarga-Mobile-App`)
 
-* [ ] Initialize Expo (SDK 58, TypeScript) with `react-native-safe-area-context`, `expo-updates`, `expo-secure-store`, `lucide-react-native`, ESLint, and Jest. *(Commit upon completion)*
+* [x] Initialize Expo (SDK 58, TypeScript) with `react-native-safe-area-context`, `expo-updates`, `expo-secure-store`, `lucide-react-native`, ESLint, and Jest. *(Commit upon completion)*
 
-* [ ] Wrap root layout in `<SafeAreaProvider>` and implement the shared USIntellix Blue Light/Dark theme context. *(Commit upon completion)*
+* [x] Wrap root layout in `<SafeAreaProvider>` and implement the shared USIntellix Blue Light/Dark theme context. *(Commit upon completion)*
 
-* [ ] Build reusable mobile UI primitives: `SafeScreen`, `SearchablePicker`, `SkeletonCard`, `EmptyState`, `ErrorRetry`, and `OfflineBanner` (all tap targets `>= 44x44px`). *(Commit upon completion)*
+* [x] Build reusable mobile UI primitives: `SafeScreen`, `SearchablePicker`, `SkeletonCard`, `EmptyState`, `ErrorRetry`, and `OfflineBanner` (all tap targets `>= 44x44px`). *(Commit upon completion)*
 
-* [ ] Configure Android release optimization in `android/app/build.gradle` / EAS config: ProGuard/R8 minification, `enableShrinkResourcesInReleaseBuilds = true`, and `arm64-v8a` ABI split. *(Commit upon completion)*
+* [x] Configure Android release optimization in `android/app/build.gradle` / EAS config: ProGuard/R8 minification, `enableShrinkResourcesInReleaseBuilds = true`, and `arm64-v8a` ABI split. *(Commit upon completion)*
 
 #### 0.4 Documentation & CI/CD Pipelines (Both Repos)
 
-* [ ] Create starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md` in both repositories. *(Commit upon completion)*
+* [x] Create starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md` in both repositories. *(Commit upon completion)*
 
-* [ ] Add GitHub Actions workflows:
+* [x] Add GitHub Actions workflows:
 
-  * [ ] `iKarga-Landing-Page`: Pint, PHPStan, Pest, Vite build, `composer audit`, `npm audit`. *(Commit upon completion)*
+  * [x] `iKarga-Landing-Page`: Pint, PHPStan, Pest, Vite build, `composer audit`, `npm audit`. *(Commit upon completion)*
 
-  * [ ] `iKarga-Mobile-App`: ESLint, `tsc --noEmit`, Jest, and manual/tag-triggered Android APK release workflow. *(Commit upon completion)*
+  * [x] `iKarga-Mobile-App`: ESLint, `tsc --noEmit`, Jest, and manual/tag-triggered Android APK release workflow. *(Commit upon completion)*
 
-* [ ] **Phase 0 Exit Gate:** All CI checks pass, `/api/health` returns 200, commit `v0.1.0`, and run `git push -u origin chore/phase-0-bootstrap`.
+* [x] **Phase 0 Exit Gate:** All CI checks pass, `/api/health` returns 200, commit `v0.1.0`, and run `git push -u origin chore/phase-0-bootstrap`.
 
 ### Phase 1: Core Database, Authentication, RBAC & Localization (`v0.2.0`)
 
@@ -88,63 +88,63 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 1.1 PostgreSQL + PostGIS Schema & Auditable Soft Deletes (`iKarga-Landing-Page`)
 
-* [ ] Enable PostGIS extension in migration (`CREATE EXTENSION IF NOT EXISTS postgis;`). *(Commit upon completion)*
+* [x] Enable PostGIS extension in migration (`CREATE EXTENSION IF NOT EXISTS postgis;`). *(Commit upon completion)*
 
-* [ ] Create `App\Traits\AuditableSoftDeletes` automatically managing `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at` (blocking hard deletes on core models). *(Commit upon completion)*
+* [x] Create `App\Traits\AuditableSoftDeletes` automatically managing `is_deleted`, `deleted_at`, `deleted_by`, `created_by`, `updated_by`, `created_at`, and `updated_at` (blocking hard deletes on core models). *(Commit upon completion)*
 
-* [ ] Create backward-compatible migrations (each with a tested `down()` rollback) for:
+* [x] Create backward-compatible migrations (each with a tested `down()` rollback) for:
 
-  * [ ] `users` (with `timezone`, `currency`, `default_fuel_type`, `reward_points`). *(Commit upon completion)*
+  * [x] `users` (with `timezone`, `currency`, `default_fuel_type`, `reward_points`). *(Commit upon completion)*
 
-  * [ ] `fleets` & `vehicles` (linked to `fleet_id`, `plate_number`, `fuel_type`, `expected_km_per_liter`). *(Commit upon completion)*
+  * [x] `fleets` & `vehicles` (linked to `fleet_id`, `plate_number`, `fuel_type`, `expected_km_per_liter`). *(Commit upon completion)*
 
-  * [ ] `stations` (`google_place_id`, `name`, `brand`, `address`, `city`, `province`, `location` `GEOGRAPHY(POINT, 4326)`, `is_partner_verified`, `is_24_hours`, `amenities_json`, `payment_methods_json`). *(Commit upon completion)*
+  * [x] `stations` (`google_place_id`, `name`, `brand`, `address`, `city`, `province`, `location` `GEOGRAPHY(POINT, 4326)`, `is_partner_verified`, `is_24_hours`, `amenities_json`, `payment_methods_json`). *(Commit upon completion)*
 
-  * [ ] `fuel_prices` (`station_id`, `fuel_type`, `price` `NUMERIC(10,2)`, `source`, `verified_at`, `expires_at`). *(Commit upon completion)*
+  * [x] `fuel_prices` (`station_id`, `fuel_type`, `price` `NUMERIC(10,2)`, `source`, `verified_at`, `expires_at`). *(Commit upon completion)*
 
-  * [ ] `price_reports` (crowdsourced & OCR submissions with `status`: `pending`, `approved`, `quarantined`, `rejected`). *(Commit upon completion)*
+  * [x] `price_reports` (crowdsourced & OCR submissions with `status`: `pending`, `approved`, `quarantined`, `rejected`). *(Commit upon completion)*
 
-  * [ ] `refuel_logs` (`user_id`, `fleet_id`, `vehicle_id`, `station_id`, `fuel_type`, `liters` `NUMERIC(10,2)`, `price_per_liter` `NUMERIC(10,2)`, `total_amount` `NUMERIC(10,2)`, `baseline_price` `NUMERIC(10,2)`, `savings_amount` `NUMERIC(10,2)`, `odometer_km`, `receipt_path`, `idempotency_key`). *(Commit upon completion)*
+  * [x] `refuel_logs` (`user_id`, `fleet_id`, `vehicle_id`, `station_id`, `fuel_type`, `liters` `NUMERIC(10,2)`, `price_per_liter` `NUMERIC(10,2)`, `total_amount` `NUMERIC(10,2)`, `baseline_price` `NUMERIC(10,2)`, `savings_amount` `NUMERIC(10,2)`, `odometer_km`, `receipt_path`, `idempotency_key`). *(Commit upon completion)*
 
-  * [ ] `station_promos`, `doe_baselines`, and `audit_logs`. *(Commit upon completion)*
+  * [x] `station_promos`, `doe_baselines`, and `audit_logs`. *(Commit upon completion)*
 
-* [ ] Add PostGIS `GIST` index on `stations(location)` and composite indexes on `fuel_prices(station_id, fuel_type, is_deleted, updated_at DESC)` and `refuel_logs(fleet_id, vehicle_id, created_at DESC)`. *(Commit upon completion)*
+* [x] Add PostGIS `GIST` index on `stations(location)` and composite indexes on `fuel_prices(station_id, fuel_type, is_deleted, updated_at DESC)` and `refuel_logs(fleet_id, vehicle_id, created_at DESC)`. *(Commit upon completion)*
 
 #### 1.2 Authentication, Sessions & Security Controls (`iKarga-Landing-Page`)
 
-* [ ] Configure **Laravel Sanctum**: `HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for `iKarga-Mobile-App`. *(Commit upon completion)*
+* [x] Configure **Laravel Sanctum**: `HttpOnly`, `Secure`, `SameSite=Lax` cookies for web portals; revocable personal access tokens for `iKarga-Mobile-App`. *(Commit upon completion)*
 
-* [ ] Enforce `Argon2id` password hashing in `config/hashing.php`. *(Commit upon completion)*
+* [x] Enforce `Argon2id` password hashing in `config/hashing.php`. *(Commit upon completion)*
 
-* [ ] Configure **Laravel Fortify** with mandatory Multi-Factor Authentication (MFA/2FA) for `fleet_manager`, `pilot_viewer`, and `super_admin` roles. *(Commit upon completion)*
+* [x] Configure **Laravel Fortify** with mandatory Multi-Factor Authentication (MFA/2FA) for `fleet_manager`, `pilot_viewer`, and `super_admin` roles. *(Commit upon completion)*
 
-* [ ] Apply strict rate limiting (`throttle:auth`) on login, registration, password reset, and OTP endpoints. *(Commit upon completion)*
+* [x] Apply strict rate limiting (`throttle:auth`) on login, registration, password reset, and OTP endpoints. *(Commit upon completion)*
 
 #### 1.3 Role-Based Access Control (RBAC) & Tenant Policies (`iKarga-Landing-Page`)
 
-* [ ] Install and seed **Spatie Laravel Permission** roles: `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`. *(Commit upon completion)*
+* [x] Install and seed **Spatie Laravel Permission** roles: `driver`, `station_staff`, `fleet_manager`, `pilot_viewer`, `super_admin`. *(Commit upon completion)*
 
-* [ ] Write Laravel Policies enforcing strict record ownership:
+* [x] Write Laravel Policies enforcing strict record ownership:
 
-  * [ ] Drivers can only view/edit their own `refuel_logs` and `price_reports`. *(Commit upon completion)*
+  * [x] Drivers can only view/edit their own `refuel_logs` and `price_reports`. *(Commit upon completion)*
 
-  * [ ] `station_staff` can only manage their assigned `station_id`. *(Commit upon completion)*
+  * [x] `station_staff` can only manage their assigned `station_id`. *(Commit upon completion)*
 
-  * [ ] `fleet_manager` can only access resources scoped to their `fleet_id`. *(Commit upon completion)*
+  * [x] `fleet_manager` can only access resources scoped to their `fleet_id`. *(Commit upon completion)*
 
 #### 1.4 Standardized API Contract & Localization Helpers (`iKarga-Landing-Page`)
 
-* [ ] Build `App\Support\ApiResponse` returning `{ success, data, meta, error }` with consistent HTTP status codes and cursor/offset pagination metadata. *(Commit upon completion)*
+* [x] Build `App\Support\ApiResponse` returning `{ success, data, meta, error }` with consistent HTTP status codes and cursor/offset pagination metadata. *(Commit upon completion)*
 
-* [ ] Build `CurrencyFormatter` (`PHP` -> `₱1,250.00`, `USD` -> `$1,250.00`) and `DateFormatter` (converting UTC `TIMESTAMPTZ` to user's selected timezone, e.g., `Dec 15, 2026 • 6:00 AM`). *(Commit upon completion)*
+* [x] Build `CurrencyFormatter` (`PHP` -> `₱1,250.00`, `USD` -> `$1,250.00`) and `DateFormatter` (converting UTC `TIMESTAMPTZ` to user's selected timezone, e.g., `Dec 15, 2026 • 6:00 AM`). *(Commit upon completion)*
 
-* [ ] Build Auth & Profile API endpoints (`POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/me`, `PATCH /api/v1/me/preferences`) using dedicated `FormRequest` classes. *(Commit upon completion)*
+* [x] Build Auth & Profile API endpoints (`POST /api/v1/auth/register`, `POST /api/v1/auth/login`, `POST /api/v1/auth/logout`, `GET /api/v1/me`, `PATCH /api/v1/me/preferences`) using dedicated `FormRequest` classes. *(Commit upon completion)*
 
 #### 1.5 Phase 1 Testing & Verification
 
-* [ ] Write Pest/PHPUnit tests covering registration, login, token revocation, MFA enforcement, RBAC/tenant isolation, soft-delete audit columns, and currency/timezone formatting. *(Commit upon completion)*
+* [x] Write Pest/PHPUnit tests covering registration, login, token revocation, MFA enforcement, RBAC/tenant isolation, soft-delete audit columns, and currency/timezone formatting. *(Commit upon completion)*
 
-* [ ] **Phase 1 Exit Gate:** All tests pass, migrations roll back and re-run cleanly, commit `v0.2.0`, and run `git push -u origin feat/phase-1-core-auth-db`.
+* [x] **Phase 1 Exit Gate:** All tests pass, migrations roll back and re-run cleanly, commit `v0.2.0`, and run `git push -u origin feat/phase-1-core-auth-db`.
 
 ### Phase 2: Hybrid Fuel Price Engine & Geospatial Discovery (`v0.3.0`)
 
@@ -152,35 +152,35 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 2.1 Google Maps Places API (New) Station Seeder (`iKarga-Landing-Page`)
 
-* [ ] Build `GooglePlacesStationService` calling `POST https://places.googleapis.com/v1/places:searchNearby` with field mask `places.id,places.displayName,places.formattedAddress,places.location,places.fuelOptions`. *(Commit upon completion)*
+* [x] Build `GooglePlacesStationService` calling `POST https://places.googleapis.com/v1/places:searchNearby` with field mask `places.id,places.displayName,places.formattedAddress,places.location,places.fuelOptions`. *(Commit upon completion)*
 
-* [ ] Create Artisan command `php artisan ikarga:sync-stations --lat= --lng= --radius=` to upsert stations into PostgreSQL and opportunistically store `fuelOptions` prices (`source = 'google_places'`). *(Commit upon completion)*
+* [x] Create Artisan command `php artisan ikarga:sync-stations --lat= --lng= --radius=` to upsert stations into PostgreSQL and opportunistically store `fuelOptions` prices (`source = 'google_places'`). *(Commit upon completion)*
 
-* [ ] Ensure mobile clients NEVER call Google Places directly for map pans—all queries read from the local PostGIS cache. *(Commit upon completion)*
+* [x] Ensure mobile clients NEVER call Google Places directly for map pans—all queries read from the local PostGIS cache. *(Commit upon completion)*
 
 #### 2.2 DOE Weekly Baseline & Tuesday Auto-Adjust Engine (`iKarga-Landing-Page`)
 
-* [ ] Build `DoeBaselineService` and admin upload/import command for weekly DOE prevailing retail prices by city, brand, and fuel grade (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`). *(Commit upon completion)*
+* [x] Build `DoeBaselineService` and admin upload/import command for weekly DOE prevailing retail prices by city, brand, and fuel grade (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`). *(Commit upon completion)*
 
-* [ ] Create `ApplyTuesdayPriceAdjustmentJob` (queued via Redis/Horizon) that applies announced uniform weekly deltas (e.g., Diesel `-₱4.00`, Gasoline `-₱0.40`) to stations without a fresher Tier 1–2 update, tagging them `source = 'estimated_tuesday_delta'`. *(Commit upon completion)*
+* [x] Create `ApplyTuesdayPriceAdjustmentJob` (queued via Redis/Horizon) that applies announced uniform weekly deltas (e.g., Diesel `-₱4.00`, Gasoline `-₱0.40`) to stations without a fresher Tier 1–2 update, tagging them `source = 'estimated_tuesday_delta'`. *(Commit upon completion)*
 
-* [ ] Schedule the Tuesday adjustment check in `routes/console.php` at `06:00` with `->timezone('Asia/Manila')`. *(Commit upon completion)*
+* [x] Schedule the Tuesday adjustment check in `routes/console.php` at `06:00` with `->timezone('Asia/Manila')`. *(Commit upon completion)*
 
 #### 2.3 4-Tier Price Resolution & Net-Savings Detour Calculator (`iKarga-Landing-Page`)
 
-* [ ] Build `FuelPriceResolver` enforcing strict precedence (`partner` -> `ocr_verified`/`crowdsourced` -> `google_places` -> `estimated_tuesday_delta`/`doe_baseline`). *(Commit upon completion)*
+* [x] Build `FuelPriceResolver` enforcing strict precedence (`partner` -> `ocr_verified`/`crowdsourced` -> `google_places` -> `estimated_tuesday_delta`/`doe_baseline`). *(Commit upon completion)*
 
-* [ ] Build `DetourSavingsCalculator`: given driver GPS, station GPS, tank refill liters (default `30L`), and vehicle efficiency (default `10 km/L`), calculate round-trip detour distance/fuel cost, gross savings vs. area average, and **Net Savings** (`gross_savings - detour_fuel_cost`). *(Commit upon completion)*
+* [x] Build `DetourSavingsCalculator`: given driver GPS, station GPS, tank refill liters (default `30L`), and vehicle efficiency (default `10 km/L`), calculate round-trip detour distance/fuel cost, gross savings vs. area average, and **Net Savings** (`gross_savings - detour_fuel_cost`). *(Commit upon completion)*
 
 #### 2.4 Geospatial Nearby Stations API & Tests (`iKarga-Landing-Page`)
 
-* [ ] Build `GET /api/v1/stations/nearby` using PostGIS `ST_DWithin` and `ST_Distance`, supporting filters (`fuel_type`, `radius_km`, `is_24_hours`, `payment_method`, `brand`, `sort=price|net_savings|distance`) with pagination. *(Commit upon completion)*
+* [x] Build `GET /api/v1/stations/nearby` using PostGIS `ST_DWithin` and `ST_Distance`, supporting filters (`fuel_type`, `radius_km`, `is_24_hours`, `payment_method`, `brand`, `sort=price|net_savings|distance`) with pagination. *(Commit upon completion)*
 
-* [ ] Build `GET /api/v1/stations/{station}` returning full station details, all fuel grades, active promos, price source label, and human-readable freshness timestamp. *(Commit upon completion)*
+* [x] Build `GET /api/v1/stations/{station}` returning full station details, all fuel grades, active promos, price source label, and human-readable freshness timestamp. *(Commit upon completion)*
 
-* [ ] Write Pest/PHPUnit tests verifying PostGIS radius queries, Tier 1–4 precedence, Tuesday cron math, and DetourSavingsCalculator edge cases. *(Commit upon completion)*
+* [x] Write Pest/PHPUnit tests verifying PostGIS radius queries, Tier 1–4 precedence, Tuesday cron math, and DetourSavingsCalculator edge cases. *(Commit upon completion)*
 
-* [ ] **Phase 2 Exit Gate:** All tests pass, `EXPLAIN ANALYZE` confirms `GIST` index usage, commit `v0.3.0`, and run `git push -u origin feat/phase-2-fuel-price-engine`.
+* [x] **Phase 2 Exit Gate:** All tests pass, `EXPLAIN ANALYZE` confirms `GIST` index usage, commit `v0.3.0`, and run `git push -u origin feat/phase-2-fuel-price-engine`.
 
 ### Phase 3: Public Landing Page & Station Partner Console (`v0.4.0`)
 
@@ -188,35 +188,35 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 3.1 Public Landing Page (`iKarga-Landing-Page`)
 
-* [ ] Build responsive marketing landing page (`/`) branded **iKarga — Powered by USIntellix** using the USIntellix Blue palette (Light & Dark Mode). *(Commit upon completion)*
+* [x] Build responsive marketing landing page (`/`) branded **iKarga — Powered by USIntellix** using the USIntellix Blue palette (Light & Dark Mode). *(Commit upon completion)*
 
-* [ ] Include sections: Hero with live savings estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Partner/Demo Request Form (protected by Cloudflare Turnstile). *(Commit upon completion)*
+* [x] Include sections: Hero with live savings estimator widget, Driver & PUV Benefits, Fleet Operator ROI Calculator (1 to 500+ vehicles), Station Partner Program, DOTr/LGU Pilot Proposition, and Partner/Demo Request Form (protected by Cloudflare Turnstile). *(Commit upon completion)*
 
-* [ ] Verify WCAG AA color contrast, semantic HTML, descriptive `alt` text, and keyboard navigation. *(Commit upon completion)*
+* [x] Verify WCAG AA color contrast, semantic HTML, descriptive `alt` text, and keyboard navigation. *(Commit upon completion)*
 
 #### 3.2 Station Partner Console — Live Pricing (`iKarga-Landing-Page`)
 
-* [ ] Build authenticated `/partner` portal (restricted to `station_staff` & `super_admin`). *(Commit upon completion)*
+* [x] Build authenticated `/partner` portal (restricted to `station_staff` & `super_admin`). *(Commit upon completion)*
 
-* [ ] Implement **Instant Price Publishing** form (Livewire): update per-liter prices for all fuel grades in real time, immediately promoting the station to Tier 1 (`source = 'partner'`, `is_partner_verified = true`) and logging an `audit_logs` entry. *(Commit upon completion)*
+* [x] Implement **Instant Price Publishing** form (Livewire): update per-liter prices for all fuel grades in real time, immediately promoting the station to Tier 1 (`source = 'partner'`, `is_partner_verified = true`) and logging an `audit_logs` entry. *(Commit upon completion)*
 
-* [ ] Display historical price change log with human-readable timestamps in the partner's selected timezone. *(Commit upon completion)*
+* [x] Display historical price change log with human-readable timestamps in the partner's selected timezone. *(Commit upon completion)*
 
 #### 3.3 Station Partner Console — Promos & Local Benchmarking (`iKarga-Landing-Page`)
 
-* [ ] Build **Fleet & PUV Promo Manager**: create/pause targeted per-liter rebates or off-peak discounts for registered PUV cooperatives and fleets. *(Commit upon completion)*
+* [x] Build **Fleet & PUV Promo Manager**: create/pause targeted per-liter rebates or off-peak discounts for registered PUV cooperatives and fleets. *(Commit upon completion)*
 
-* [ ] Build **Anonymized Competitive Benchmarking** widget: compare the partner's current prices against anonymized min/avg/max prices of neighboring stations within a `3 km`–`5 km` radius. *(Commit upon completion)*
+* [x] Build **Anonymized Competitive Benchmarking** widget: compare the partner's current prices against anonymized min/avg/max prices of neighboring stations within a `3 km`–`5 km` radius. *(Commit upon completion)*
 
 #### 3.4 Phase 3 QA & Visual Verification
 
-* [ ] Verify all dropdowns (City, Brand, Fuel Grade) are searchable and all Livewire views handle Loading, Empty, and Error states. *(Commit upon completion)*
+* [x] Verify all dropdowns (City, Brand, Fuel Grade) are searchable and all Livewire views handle Loading, Empty, and Error states. *(Commit upon completion)*
 
-* [ ] Write Pest feature tests for partner price publishing, promo CRUD, and cross-station authorization isolation. *(Commit upon completion)*
+* [x] Write Pest feature tests for partner price publishing, promo CRUD, and cross-station authorization isolation. *(Commit upon completion)*
 
-* [ ] Verify responsive layout at `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
+* [x] Verify responsive layout at `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
-* [ ] **Phase 3 Exit Gate:** All tests and visual checks pass, commit `v0.4.0`, and run `git push -u origin feat/phase-3-landing-and-partners`.
+* [x] **Phase 3 Exit Gate:** All tests and visual checks pass, commit `v0.4.0`, and run `git push -u origin feat/phase-3-landing-and-partners`.
 
 ### Phase 4: Driver Mobile App MVP (`v0.5.0`)
 
@@ -224,45 +224,45 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 4.1 Mobile Auth, Onboarding & Preferences (`iKarga-Mobile-App`)
 
-* [ ] Build Login, Register (with explicit opt-in consent checkboxes), and Profile Settings screens connected to `/api/v1/auth/*` and `/api/v1/me/preferences`. *(Commit upon completion)*
+* [x] Build Login, Register (with explicit opt-in consent checkboxes), and Profile Settings screens connected to `/api/v1/auth/*` and `/api/v1/me/preferences`. *(Commit upon completion)*
 
-* [ ] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
+* [x] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
 
-* [ ] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
+* [x] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
 
 #### 4.2 Nearby Fuel Price Map, List & Detour Calculator (`iKarga-Mobile-App`)
 
-* [ ] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
+* [x] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
 
-* [ ] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
+* [x] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
 
-* [ ] Add searchable filter sheet: Fuel Grade, Radius, 24/7 Open, Payment Methods, and Amenities (debounce search inputs by `300ms`). *(Commit upon completion)*
+* [x] Add searchable filter sheet: Fuel Grade, Radius, 24/7 Open, Payment Methods, and Amenities (debounce search inputs by `300ms`). *(Commit upon completion)*
 
-* [ ] Build **Station Detail** screen with one-tap navigation launch (Google Maps / Waze) and active PUV promos. *(Commit upon completion)*
+* [x] Build **Station Detail** screen with one-tap navigation launch (Google Maps / Waze) and active PUV promos. *(Commit upon completion)*
 
 #### 4.3 Personal Refuel Log, Savings Tracker & Price Alerts (`iKarga-Mobile-App`)
 
-* [ ] Build **Log Refuel** screen (station, fuel grade, liters, price/L, odometer) calling `POST /api/v1/refuel-logs` with an `Idempotency-Key` header. *(Commit upon completion)*
+* [x] Build **Log Refuel** screen (station, fuel grade, liters, price/L, odometer) calling `POST /api/v1/refuel-logs` with an `Idempotency-Key` header. *(Commit upon completion)*
 
-* [ ] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
+* [x] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
 
-* [ ] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
+* [x] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
 
 #### 4.4 Offline-First Caching & In-App OTA Updates (`iKarga-Mobile-App`)
 
-* [ ] Cache latest synced nearby stations and regular route stations in local storage (SQLite/MMKV) so prices remain readable offline. *(Commit upon completion)*
+* [x] Cache latest synced nearby stations and regular route stations in local storage (SQLite/MMKV) so prices remain readable offline. *(Commit upon completion)*
 
-* [ ] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
+* [x] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
 
-* [ ] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
+* [x] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
 
 #### 4.5 Phase 4 Testing & Test APK Build
 
-* [ ] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
+* [x] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
 
-* [ ] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
+* [x] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
 
-* [ ] **Phase 4 Exit Gate:** All Jest tests pass, APK builds cleanly, commit `v0.5.0`, and run `git push -u origin feat/phase-4-driver-mobile-mvp`.
+* [x] **Phase 4 Exit Gate:** All Jest tests pass, APK builds cleanly, commit `v0.5.0`, and run `git push -u origin feat/phase-4-driver-mobile-mvp`.
 
 ### Phase 5: Crowdsourcing, AI Vision OCR & Moderation (`v0.6.0`)
 
@@ -270,33 +270,33 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 5.1 Mobile Price Reporting & Camera Capture (`iKarga-Mobile-App`)
 
-* [ ] Add one-tap **"Confirm Price"** button on Station Detail screen to refresh staleness timestamp. *(Commit upon completion)*
+* [x] Add one-tap **"Confirm Price"** button on Station Detail screen to refresh staleness timestamp. *(Commit upon completion)*
 
-* [ ] Add **"Report / Snap Price Board"** flow allowing drivers to enter manual prices or capture a photo of a roadside price pylon or fuel receipt (queued offline if disconnected). *(Commit upon completion)*
+* [x] Add **"Report / Snap Price Board"** flow allowing drivers to enter manual prices or capture a photo of a roadside price pylon or fuel receipt (queued offline if disconnected). *(Commit upon completion)*
 
-* [ ] Display driver reward points balance and contribution history. *(Commit upon completion)*
+* [x] Display driver reward points balance and contribution history. *(Commit upon completion)*
 
 #### 5.2 Laravel 13 AI SDK (Gemini OCR) Async Pipeline (`iKarga-Landing-Page`)
 
-* [ ] Build `POST /api/v1/stations/{station}/price-reports` with strict file validation (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), rate limiting, and server-side EXIF metadata stripping. *(Commit upon completion)*
+* [x] Build `POST /api/v1/stations/{station}/price-reports` with strict file validation (`image/jpeg`, `image/png`, `image/webp`, max `5 MB`), rate limiting, and server-side EXIF metadata stripping. *(Commit upon completion)*
 
-* [ ] Dispatch `ProcessPriceBoardOcrJob` to **Laravel Horizon (Redis)** with exponential retry and dead-letter failed-job logging. *(Commit upon completion)*
+* [x] Dispatch `ProcessPriceBoardOcrJob` to **Laravel Horizon (Redis)** with exponential retry and dead-letter failed-job logging. *(Commit upon completion)*
 
-* [ ] Use **Laravel 13 AI SDK (Gemini provider)** to extract structured JSON (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`, `confidence_score`) from the uploaded image. *(Commit upon completion)*
+* [x] Use **Laravel 13 AI SDK (Gemini provider)** to extract structured JSON (`diesel`, `unleaded_91`, `premium_95`, `premium_97`, `kerosene`, `confidence_score`) from the uploaded image. *(Commit upon completion)*
 
 #### 5.3 Outlier Quarantine & Moderation Queue (`iKarga-Landing-Page`)
 
-* [ ] Implement automated sanity guardrails: any submitted or OCR-extracted price deviating by more than plus or minus `PHP 8.00–10.00` from the active city DOE baseline is automatically marked `status = 'quarantined'` instead of publishing live. *(Commit upon completion)*
+* [x] Implement automated sanity guardrails: any submitted or OCR-extracted price deviating by more than plus or minus `PHP 8.00–10.00` from the active city DOE baseline is automatically marked `status = 'quarantined'` instead of publishing live. *(Commit upon completion)*
 
-* [ ] Valid reports auto-publish as Tier 2 (`ocr_verified` / `crowdsourced`) and credit driver reward points idempotently. *(Commit upon completion)*
+* [x] Valid reports auto-publish as Tier 2 (`ocr_verified` / `crowdsourced`) and credit driver reward points idempotently. *(Commit upon completion)*
 
-* [ ] Build Admin Moderation Queue (`/admin/moderation`) to review quarantined photos, approve/reject reports, and ban abusive accounts. *(Commit upon completion)*
+* [x] Build Admin Moderation Queue (`/admin/moderation`) to review quarantined photos, approve/reject reports, and ban abusive accounts. *(Commit upon completion)*
 
 #### 5.4 Phase 5 Testing
 
-* [ ] Write Pest integration tests mocking Gemini OCR responses (valid JSON, unreadable image, outlier price quarantine, invalid MIME rejection). *(Commit upon completion)*
+* [x] Write Pest integration tests mocking Gemini OCR responses (valid JSON, unreadable image, outlier price quarantine, invalid MIME rejection). *(Commit upon completion)*
 
-* [ ] **Phase 5 Exit Gate:** All backend and mobile tests pass, commit `v0.6.0`, and run `git push -u origin feat/phase-5-ocr-crowdsourcing`.
+* [x] **Phase 5 Exit Gate:** All backend and mobile tests pass, commit `v0.6.0`, and run `git push -u origin feat/phase-5-ocr-crowdsourcing`.
 
 ### Phase 6: B2B Fleet Operator Portal & Institutional Pilot Module (`v0.7.0`)
 
@@ -304,37 +304,37 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 6.1 Fleet Onboarding & Multi-Vehicle Savings Dashboard (`iKarga-Landing-Page`)
 
-* [ ] Build authenticated `/fleet` portal (scoped to `fleet_manager` + MFA required). *(Commit upon completion)*
+* [x] Build authenticated `/fleet` portal (scoped to `fleet_manager` + MFA required). *(Commit upon completion)*
 
-* [ ] Implement Vehicle CRUD (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`). *(Commit upon completion)*
+* [x] Implement Vehicle CRUD (plate number, vehicle type, fuel grade, assigned driver, expected `km/L`). *(Commit upon completion)*
 
-* [ ] Build **Multi-Vehicle Savings Dashboard** aggregating actual spend vs. city baseline spend per unit and across the entire fleet (10 to 500+ units). *(Commit upon completion)*
+* [x] Build **Multi-Vehicle Savings Dashboard** aggregating actual spend vs. city baseline spend per unit and across the entire fleet (10 to 500+ units). *(Commit upon completion)*
 
 #### 6.2 Route-Aligned Station Whitelisting & Anomaly Alerts (`iKarga-Landing-Page`)
 
-* [ ] Build **Route Corridor Whitelisting**: let operators pin approved, lowest-cost stations along fixed PUV franchises or delivery routes and push them to assigned drivers' mobile apps. *(Commit upon completion)*
+* [x] Build **Route Corridor Whitelisting**: let operators pin approved, lowest-cost stations along fixed PUV franchises or delivery routes and push them to assigned drivers' mobile apps. *(Commit upon completion)*
 
-* [ ] Build `DetectFuelAnomalyJob` flagging abnormal refuel frequency, off-route refueling outside whitelisted stations, or sudden `km/L` efficiency drops (`--status-danger`). *(Commit upon completion)*
+* [x] Build `DetectFuelAnomalyJob` flagging abnormal refuel frequency, off-route refueling outside whitelisted stations, or sudden `km/L` efficiency drops (`--status-danger`). *(Commit upon completion)*
 
 #### 6.3 Digital Fuel Allowances, Liquidation & Exports (`iKarga-Landing-Page`)
 
-* [ ] Build **Fuel Allowance & Receipt Liquidation** module (prepaid voucher codes or photo-receipt approval workflow). *(Commit upon completion)*
+* [x] Build **Fuel Allowance & Receipt Liquidation** module (prepaid voucher codes or photo-receipt approval workflow). *(Commit upon completion)*
 
-* [ ] Enforce mandatory `Idempotency-Key` header on all allowance disbursement and liquidation mutation endpoints. *(Commit upon completion)*
+* [x] Enforce mandatory `Idempotency-Key` header on all allowance disbursement and liquidation mutation endpoints. *(Commit upon completion)*
 
-* [ ] Build exportable weekly/monthly **PDF and CSV** financial audit reports (queued generation for large fleets). *(Commit upon completion)*
+* [x] Build exportable weekly/monthly **PDF and CSV** financial audit reports (queued generation for large fleets). *(Commit upon completion)*
 
 #### 6.4 Institutional & Pilot Evaluation Module (`iKarga-Landing-Page`)
 
-* [ ] Build `/pilot` analytics workspace (scoped to `pilot_viewer` & `super_admin`) for structured 30-, 60-, and 90-day pilot programs with transport cooperatives or DOTr/LGU partners. *(Commit upon completion)*
+* [x] Build `/pilot` analytics workspace (scoped to `pilot_viewer` & `super_admin`) for structured 30-, 60-, and 90-day pilot programs with transport cooperatives or DOTr/LGU partners. *(Commit upon completion)*
 
-* [ ] Implement **Anonymized Regional Price Transparency Heatmaps** displaying city/corridor price spreads without exposing individual driver PII. *(Commit upon completion)*
+* [x] Implement **Anonymized Regional Price Transparency Heatmaps** displaying city/corridor price spreads without exposing individual driver PII. *(Commit upon completion)*
 
 #### 6.5 Phase 6 Testing
 
-* [ ] Write Pest tests verifying strict multi-tenant fleet isolation, idempotent financial ledgers, anomaly detection rules, and CSV/PDF exports. *(Commit upon completion)*
+* [x] Write Pest tests verifying strict multi-tenant fleet isolation, idempotent financial ledgers, anomaly detection rules, and CSV/PDF exports. *(Commit upon completion)*
 
-* [ ] **Phase 6 Exit Gate:** All tests pass, zero N+1 queries verified on fleet dashboards, commit `v0.7.0`, and run `git push -u origin feat/phase-6-fleet-and-pilot`.
+* [x] **Phase 6 Exit Gate:** All tests pass, zero N+1 queries verified on fleet dashboards, commit `v0.7.0`, and run `git push -u origin feat/phase-6-fleet-and-pilot`.
 
 ### Phase 7: Security Hardening, Legal Compliance, E2E QA & Production Release (`v1.0.0`)
 
@@ -342,37 +342,37 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 7.1 Legal, Privacy & RA 10173 Compliance (Both Repos)
 
-* [ ] Publish accessible Privacy Policy, Terms of Service, Refund Policy, and Cookie Policy pages in both Web and Mobile settings. *(Commit upon completion)*
+* [x] Publish accessible Privacy Policy, Terms of Service, Refund Policy, and Cookie Policy pages in both Web and Mobile settings. *(Commit upon completion)*
 
-* [ ] Add web cookie consent banner, NPC-compliant Data Privacy notices (with DPO contact details), explicit opt-in checkboxes, and working one-click email unsubscribe links. *(Commit upon completion)*
+* [x] Add web cookie consent banner, NPC-compliant Data Privacy notices (with DPO contact details), explicit opt-in checkboxes, and working one-click email unsubscribe links. *(Commit upon completion)*
 
-* [ ] Implement self-serve **Delete My Account & Data** workflow performing PII anonymization / cryptographic erasure. *(Commit upon completion)*
+* [x] Implement self-serve **Delete My Account & Data** workflow performing PII anonymization / cryptographic erasure. *(Commit upon completion)*
 
 #### 7.2 Security Hardening & Infrastructure Audit (`iKarga-Landing-Page`)
 
-* [ ] Configure strict HTTP security headers middleware (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`). *(Commit upon completion)*
+* [x] Configure strict HTTP security headers middleware (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`). *(Commit upon completion)*
 
-* [ ] Verify PostgreSQL Row-Level Security (RLS) policies, HMAC-SHA256 webhook signature verification, centralized tamper-evident audit logs, and PII redaction in error logs (Sentry + `correlation_id`). *(Commit upon completion)*
+* [x] Verify PostgreSQL Row-Level Security (RLS) policies, HMAC-SHA256 webhook signature verification, centralized tamper-evident audit logs, and PII redaction in error logs (Sentry + `correlation_id`). *(Commit upon completion)*
 
-* [ ] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
+* [x] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
 
-* [ ] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
+* [x] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
 
 #### 7.3 End-to-End (E2E) & Visual Regression Suite (Both Repos)
 
-* [ ] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
+* [x] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
 
-* [ ] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
+* [x] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
 
-* [ ] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
+* [x] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
 #### 7.4 Production Release (`v1.0.0`)
 
-* [ ] Bump versions to `1.0.0`, finalize `SYSTEM_DOCS.md` and `CHANGELOG.md`, and verify `ISSUES.md` has zero open blockers. *(Commit upon completion)*
+* [x] Bump versions to `1.0.0`, finalize `SYSTEM_DOCS.md` and `CHANGELOG.md`, and verify `ISSUES.md` has zero open blockers. *(Commit upon completion)*
 
-* [ ] Trigger final GitHub Actions Android APK release workflow, monitor via `gh run watch`, and output the direct GitHub Release download URL. *(Commit upon completion)*
+* [x] Trigger final GitHub Actions Android APK release workflow, monitor via `gh run watch`, and output the direct GitHub Release download URL. *(Commit upon completion)*
 
-* [ ] **Phase 7 Exit Gate:** Run `git push -u origin release/v1.0.0` and prepare the production release tag.
+* [x] **Phase 7 Exit Gate:** Run `git push -u origin release/v1.0.0` and prepare the production release tag.
 
 ## 1. Agent Behavior & Workflow
 

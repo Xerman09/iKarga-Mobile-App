@@ -1,0 +1,37 @@
+# Changelog
+
+All notable changes to **iKarga-Mobile-App** are documented in this file.
+
+## [1.0.0] - 2026-12-15
+
+### Added
+- Added accessible RA 10173 Privacy Policy, Terms of Service, Refund Policy, and Cookie & Storage Policy viewer (`LegalDocumentsSection`, `src/data/legalDocuments.ts`) with DPO contact (`dpo@ikarga.ph`) in `ProfileSettingsScreen`.
+- Added self-serve **Delete My Account & Data** confirmation workflow in `ProfileSettingsScreen` connected to `DELETE /api/v1/me` PII anonymization and token revocation.
+- Added Maestro E2E flows (`.maestro/onboarding_and_nearby.yaml`, `.maestro/photo_report_and_offline.yaml`) and Jest legal/privacy verification tests (`src/__tests__/legalAndE2eFlows.test.tsx`, 6 suites / 17 tests passing).
+
+## [0.6.0] - 2026-12-15
+
+### Added
+- Added one-tap **Confirm Price** button on `StationDetailScreen` to refresh station price staleness timestamps.
+- Built `ReportPriceScreen` ("Report / Snap Price Board") supporting camera/gallery capture via `expo-image-picker`, manual price entry, and offline queueing (`offlinePriceReportQueue`).
+- Built `DriverRewardsCard` displaying driver reward points balance and contribution history in `ProfileSettingsScreen`.
+
+## [0.5.0] - 2026-12-15
+
+### Added
+- Built `LoginScreen`, `RegisterScreen` (explicit RA 10173 opt-in consent), `ProfileSettingsScreen`, `apiClient`, and `AuthContext` storing Sanctum tokens strictly in `expo-secure-store`.
+- Added currency & timezone formatters (`src/utils/formatters.ts`) and persistent Light/Dark theme selection.
+- Implemented foreground GPS location (`locationService`) with searchable Philippine City/Barangay fallback (`LocationSelectorBanner`).
+- Built `NearbyStationsScreen` (toggleable Map & List views, Lowest Nearby highlight, price source & Net Savings badges), `StationFilterSheet` (300ms debounced search), and `StationDetailScreen` (Google Maps & Waze deep links, active PUV promos).
+- Built `LogRefuelScreen` (`Idempotency-Key` header), `SavingsDashboardScreen` (Daily/Monthly/Annual savings), and Expo Push Notifications for weekly Tuesday price advisories.
+- Implemented offline station caching (`stationCache`), offline refuel queue with exponential backoff (`offlineRefuelQueue`), and in-app OTA updates (`OtaUpdateBanner` via `expo-updates`).
+- Added Jest test suites for savings formatting, offline backoff queue retry, and station filter/navigation logic (5 suites, 14 tests passing).
+
+## [0.1.0] - 2026-12-15
+
+### Added
+- Initialized Expo SDK 58 TypeScript app with `react-native-safe-area-context`, `expo-updates`, `expo-secure-store`, `lucide-react-native`, ESLint, and Jest.
+- Wrapped root layout in `<SafeAreaProvider>` and implemented the USIntellix Blue Light/Dark `ThemeProvider` and `useTheme()` context.
+- Built reusable mobile UI primitives (`SafeScreen`, `SearchablePicker`, `SkeletonCard`, `EmptyState`, `ErrorRetry`, `OfflineBanner`) with `>= 44x44px` tap targets and Jest unit/component tests.
+- Configured Android release optimization config plugin (ProGuard/R8, `enableShrinkResourcesInReleaseBuilds`, `arm64-v8a` ABI split) and `eas.json` build profiles.
+- Added starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md`.
