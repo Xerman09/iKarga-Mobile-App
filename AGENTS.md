@@ -252,7 +252,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Cache latest synced nearby stations and regular route stations in local storage (SQLite/MMKV) so prices remain readable offline. *(Commit upon completion)*
 
-* [ ] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
+* [x] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
 
 * [ ] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
 
