@@ -76,9 +76,9 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [ ] Add GitHub Actions workflows:
 
-  * [ ] `iKarga-Landing-Page`: Pint, PHPStan, Pest, Vite build, `composer audit`, `npm audit`. *(Commit upon completion)*
+  * [x] `iKarga-Landing-Page`: Pint, PHPStan, Pest, Vite build, `composer audit`, `npm audit`. *(Commit upon completion)*
 
-  * [ ] `iKarga-Mobile-App`: ESLint, `tsc --noEmit`, Jest, and manual/tag-triggered Android APK release workflow. *(Commit upon completion)*
+  * [x] `iKarga-Mobile-App`: ESLint, `tsc --noEmit`, Jest, and manual/tag-triggered Android APK release workflow. *(Commit upon completion)*
 
 * [ ] **Phase 0 Exit Gate:** All CI checks pass, `/api/health` returns 200, commit `v0.1.0`, and run `git push -u origin chore/phase-0-bootstrap`.
 
