@@ -2,7 +2,7 @@
   "expo": {
     "name": "iKarga",
     "slug": "ikarga-mobile-app",
-    "version": "1.0.0",
+    "version": "1.0.3",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -13,10 +13,8 @@
     "android": {
       "package": "ph.usintellix.ikarga",
       "adaptiveIcon": {
-        "backgroundColor": "#0F294D",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png"
       },
       "predictiveBackGestureEnabled": false
     },
