@@ -52,7 +52,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Configure typography: `Plus Jakarta Sans` (headings/KPIs), `Inter` (body/controls), `JetBrains Mono` with `tabular-nums` (prices, liters, coordinates). *(Commit upon completion)*
 
-* [ ] Build reusable Blade/Livewire base components:
+* [x] Build reusable Blade/Livewire base components:
 
   * [x] Theme toggle (Light/Dark persistence). *(Commit upon completion)*
 
@@ -74,13 +74,13 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Create starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md` in both repositories. *(Commit upon completion)*
 
-* [ ] Add GitHub Actions workflows:
+* [x] Add GitHub Actions workflows:
 
   * [x] `iKarga-Landing-Page`: Pint, PHPStan, Pest, Vite build, `composer audit`, `npm audit`. *(Commit upon completion)*
 
   * [x] `iKarga-Mobile-App`: ESLint, `tsc --noEmit`, Jest, and manual/tag-triggered Android APK release workflow. *(Commit upon completion)*
 
-* [ ] **Phase 0 Exit Gate:** All CI checks pass, `/api/health` returns 200, commit `v0.1.0`, and run `git push -u origin chore/phase-0-bootstrap`.
+* [x] **Phase 0 Exit Gate:** All CI checks pass, `/api/health` returns 200, commit `v0.1.0`, and run `git push -u origin chore/phase-0-bootstrap`.
 
 ### Phase 1: Core Database, Authentication, RBAC & Localization (`v0.2.0`)
 
