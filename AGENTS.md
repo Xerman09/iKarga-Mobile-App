@@ -64,7 +64,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Initialize Expo (SDK 58, TypeScript) with `react-native-safe-area-context`, `expo-updates`, `expo-secure-store`, `lucide-react-native`, ESLint, and Jest. *(Commit upon completion)*
 
-* [ ] Wrap root layout in `<SafeAreaProvider>` and implement the shared USIntellix Blue Light/Dark theme context. *(Commit upon completion)*
+* [x] Wrap root layout in `<SafeAreaProvider>` and implement the shared USIntellix Blue Light/Dark theme context. *(Commit upon completion)*
 
 * [ ] Build reusable mobile UI primitives: `SafeScreen`, `SearchablePicker`, `SkeletonCard`, `EmptyState`, `ErrorRetry`, and `OfflineBanner` (all tap targets `>= 44x44px`). *(Commit upon completion)*
 
