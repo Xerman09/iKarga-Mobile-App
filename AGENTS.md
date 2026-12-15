@@ -246,7 +246,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
 
-* [ ] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
+* [x] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
 
 #### 4.4 Offline-First Caching & In-App OTA Updates (`iKarga-Mobile-App`)
 
