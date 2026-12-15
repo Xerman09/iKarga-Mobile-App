@@ -72,7 +72,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 0.4 Documentation & CI/CD Pipelines (Both Repos)
 
-* [ ] Create starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md` in both repositories. *(Commit upon completion)*
+* [x] Create starter `SYSTEM_DOCS.md`, `CHANGELOG.md`, and `ISSUES.md` in both repositories. *(Commit upon completion)*
 
 * [ ] Add GitHub Actions workflows:
 

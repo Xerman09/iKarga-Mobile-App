@@ -1,0 +1,15 @@
+# Issues & Technical Log (`ISSUES.md`)
+
+Tracks encountered bugs, workarounds, and pending fixes across sessions.
+
+## Open Items
+
+### [MOB-001] `lucide-react-native` ESM `.mjs` Resolution in Jest
+- **Status:** Resolved (Workaround in place)
+- **Details:** `lucide-react-native` v1.91 distributes ESM `.mjs` modules that `jest-expo` does not transform by default.
+- **Resolution:** Added `__mocks__/lucide-react-native.js` mapped via `moduleNameMapper` in `jest.config.js`.
+
+### [MOB-002] GitHub CLI (`gh`) Not Installed Locally
+- **Status:** Open (Environment setup)
+- **Details:** `gh` CLI is not currently in the local Windows `PATH` for triggering/watching GitHub Actions APK workflows directly from the terminal.
+- **Workaround:** Workflows can be triggered via GitHub UI or tags (`git tag vX.Y.Z && git push origin --tags`) until `gh` is installed.
