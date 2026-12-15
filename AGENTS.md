@@ -254,7 +254,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Queue offline refuel logs locally, show non-blocking `OfflineBanner`, and auto-sync with exponential backoff when connectivity returns. *(Commit upon completion)*
 
-* [ ] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
+* [x] Implement silent/in-app OTA updates via `expo-updates` (in-app banner -> download -> `Updates.reloadAsync()`; never redirect to external browser). *(Commit upon completion)*
 
 #### 4.5 Phase 4 Testing & Test APK Build
 
