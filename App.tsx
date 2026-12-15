@@ -215,7 +215,6 @@ function AuthenticatedApp() {
       style={[styles.shell, { backgroundColor: colors.bgCanvas }]}
     >
       <StatusBar style={isDark ? 'light' : 'dark'} />
-      <OtaUpdateBanner />
 
       <View style={styles.body}>
         {selectedDetail ? (
@@ -368,6 +367,7 @@ export default function App() {
       <ThemeProvider>
         <AuthProvider>
           <RootRouter />
+          <OtaUpdateBanner />
         </AuthProvider>
       </ThemeProvider>
     </SafeAreaProvider>
