@@ -68,7 +68,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build reusable mobile UI primitives: `SafeScreen`, `SearchablePicker`, `SkeletonCard`, `EmptyState`, `ErrorRetry`, and `OfflineBanner` (all tap targets `>= 44x44px`). *(Commit upon completion)*
 
-* [ ] Configure Android release optimization in `android/app/build.gradle` / EAS config: ProGuard/R8 minification, `enableShrinkResourcesInReleaseBuilds = true`, and `arm64-v8a` ABI split. *(Commit upon completion)*
+* [x] Configure Android release optimization in `android/app/build.gradle` / EAS config: ProGuard/R8 minification, `enableShrinkResourcesInReleaseBuilds = true`, and `arm64-v8a` ABI split. *(Commit upon completion)*
 
 #### 0.4 Documentation & CI/CD Pipelines (Both Repos)
 
