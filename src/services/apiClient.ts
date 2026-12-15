@@ -3,6 +3,7 @@ import {
   AuthPayload,
   CurrencyCode,
   FuelGrade,
+  PriceReportInput,
   RefuelLogInput,
   StationDetail,
   StationSummary,
@@ -173,6 +174,25 @@ export const apiClient = {
         price_per_liter: payload.price_per_liter,
         baseline_price: payload.baseline_price,
         odometer_km: payload.odometer_km ?? null,
+      },
+    });
+  },
+
+  submitPriceReport(token: string, payload: PriceReportInput) {
+    return request<{
+      id: number;
+      status: 'pending' | 'approved' | 'quarantined' | 'rejected';
+      points_awarded: number;
+    }>(`/stations/${payload.station_id}/price-reports`, {
+      method: 'POST',
+      token,
+      headers: {
+        'Idempotency-Key': payload.idempotency_key,
+      },
+      body: {
+        mode: payload.mode,
+        fuel_type: payload.fuel_type ?? null,
+        reported_price: payload.reported_price ?? null,
       },
     });
   },

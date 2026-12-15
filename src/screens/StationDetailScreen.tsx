@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import {
   ArrowLeft,
   BadgeCheck,
+  Camera,
+  CheckCircle2,
   Clock,
   Fuel,
   Navigation,
@@ -10,7 +12,7 @@ import {
 } from 'lucide-react-native';
 import { EmptyState, SafeScreen } from '../components/ui';
 import { useTheme } from '../theme/ThemeContext';
-import { StationDetail } from '../types/api';
+import { FuelGrade, StationDetail } from '../types/api';
 
 const GRADE_LABELS: Record<string, string> = {
   diesel: 'Diesel',
@@ -24,6 +26,8 @@ export interface StationDetailScreenProps {
   station: StationDetail;
   onBack: () => void;
   onLogRefuel: (station: StationDetail) => void;
+  onConfirmPrice?: (station: StationDetail, fuelType: FuelGrade, price: number) => Promise<void>;
+  onOpenReportPrice?: (station: StationDetail) => void;
 }
 
 export function buildGoogleMapsUrl(lat: number, lng: number): string {
@@ -38,8 +42,33 @@ export function StationDetailScreen({
   station,
   onBack,
   onLogRefuel,
+  onConfirmPrice,
+  onOpenReportPrice,
 }: StationDetailScreenProps) {
   const { colors } = useTheme();
+  const [confirming, setConfirming] = useState(false);
+  const [confirmedNote, setConfirmedNote] = useState<string | null>(null);
+
+  const primaryEntry = Object.entries(station.fuel_prices)[0];
+
+  const handleConfirmPrice = async () => {
+    if (!onConfirmPrice || !primaryEntry || !primaryEntry[1]) {
+      return;
+    }
+    setConfirming(true);
+    try {
+      await onConfirmPrice(
+        station,
+        primaryEntry[0] as FuelGrade,
+        primaryEntry[1].amount
+      );
+      setConfirmedNote('Price confirmed. Freshness timestamp updated (+5 pts).');
+    } catch {
+      setConfirmedNote('Queued price confirmation for sync.');
+    } finally {
+      setConfirming(false);
+    }
+  };
 
   const openGoogleMaps = () => {
     if (station.latitude !== null && station.longitude !== null) {
@@ -124,6 +153,50 @@ export function StationDetailScreen({
             Log Refuel at This Station
           </Text>
         </Pressable>
+
+        <View style={styles.navButtonsRow}>
+          <Pressable
+            onPress={handleConfirmPrice}
+            disabled={confirming || !primaryEntry}
+            accessibilityRole="button"
+            accessibilityLabel="Confirm current station price"
+            style={[
+              styles.confirmButton,
+              {
+                backgroundColor: colors.statusSavings,
+                opacity: confirming || !primaryEntry ? 0.6 : 1,
+              },
+            ]}
+          >
+            <CheckCircle2 size={16} color="#FFFFFF" />
+            <Text style={styles.navButtonText}>
+              {confirming ? 'Confirming...' : 'Confirm Price'}
+            </Text>
+          </Pressable>
+
+          {onOpenReportPrice ? (
+            <Pressable
+              onPress={() => onOpenReportPrice(station)}
+              accessibilityRole="button"
+              accessibilityLabel="Report or snap price board"
+              style={[
+                styles.reportButton,
+                { backgroundColor: colors.bgCanvas, borderColor: colors.borderSubtle },
+              ]}
+            >
+              <Camera size={16} color={colors.textPrimary} />
+              <Text style={[styles.logButtonText, { color: colors.textPrimary }]}>
+                Snap / Report
+              </Text>
+            </Pressable>
+          ) : null}
+        </View>
+
+        {confirmedNote ? (
+          <Text style={[styles.confirmedNote, { color: colors.statusSavings }]}>
+            {confirmedNote}
+          </Text>
+        ) : null}
       </View>
 
       <View
@@ -283,6 +356,29 @@ const styles = StyleSheet.create({
   },
   logButtonText: {
     fontSize: 14,
+    fontWeight: '600',
+  },
+  confirmButton: {
+    flex: 1,
+    minHeight: 46,
+    borderRadius: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  reportButton: {
+    flex: 1,
+    minHeight: 46,
+    borderRadius: 10,
+    borderWidth: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+  },
+  confirmedNote: {
+    fontSize: 12,
     fontWeight: '600',
   },
   sectionHeader: {

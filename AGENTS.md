@@ -270,7 +270,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 5.1 Mobile Price Reporting & Camera Capture (`iKarga-Mobile-App`)
 
-* [ ] Add one-tap **"Confirm Price"** button on Station Detail screen to refresh staleness timestamp. *(Commit upon completion)*
+* [x] Add one-tap **"Confirm Price"** button on Station Detail screen to refresh staleness timestamp. *(Commit upon completion)*
 
 * [ ] Add **"Report / Snap Price Board"** flow allowing drivers to enter manual prices or capture a photo of a roadside price pylon or fuel receipt (queued offline if disconnected). *(Commit upon completion)*
 

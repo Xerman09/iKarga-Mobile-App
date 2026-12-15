@@ -133,3 +133,26 @@ export interface RefuelLogInput {
   idempotency_key: string;
   logged_at_iso: string;
 }
+
+export interface PriceReportInput {
+  station_id: number;
+  station_name?: string;
+  mode: 'confirm' | 'manual' | 'photo';
+  fuel_type?: FuelGrade;
+  reported_price?: number;
+  image_uri?: string | null;
+  image_mime_type?: string | null;
+  idempotency_key: string;
+  submitted_at_iso: string;
+}
+
+export interface ContributionHistoryItem {
+  id: string;
+  station_name: string;
+  mode: 'confirm' | 'manual' | 'photo';
+  fuel_type?: FuelGrade;
+  reported_price?: number;
+  status: 'pending' | 'approved' | 'quarantined' | 'rejected' | 'queued_offline';
+  points_awarded: number;
+  submitted_at_iso: string;
+}
