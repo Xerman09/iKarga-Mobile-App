@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { LogOut, Moon, Save, Sun } from 'lucide-react-native';
+import { Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { LogOut, Moon, Save, Sun, Trash2 } from 'lucide-react-native';
 import { DriverRewardsCard } from '../components/DriverRewardsCard';
 import { LegalDocumentsSection } from '../components/LegalDocumentsSection';
 import { SafeScreen, SearchablePicker } from '../components/ui';
@@ -46,6 +46,7 @@ export interface ProfileSettingsScreenProps {
     default_fuel_type: FuelGrade;
   }) => Promise<void>;
   onLogout: () => Promise<void>;
+  onDeleteAccount?: () => Promise<void>;
 }
 
 export function ProfileSettingsScreen({
@@ -54,6 +55,7 @@ export function ProfileSettingsScreen({
   contributions = [],
   onSavePreferences,
   onLogout,
+  onDeleteAccount,
 }: ProfileSettingsScreenProps) {
   const { colors, isDark, toggleTheme } = useTheme();
   const [timezone, setTimezone] = useState(user.timezone || 'Asia/Manila');
@@ -63,6 +65,28 @@ export function ProfileSettingsScreen({
   );
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  const handleConfirmDelete = async () => {
+    if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') {
+      return;
+    }
+    setDeleting(true);
+    try {
+      if (onDeleteAccount) {
+        await onDeleteAccount();
+      } else {
+        await onLogout();
+      }
+      setShowDeleteModal(false);
+    } catch (err) {
+      setFeedback(err instanceof Error ? err.message : 'Unable to erase account.');
+    } finally {
+      setDeleting(false);
+    }
+  };
 
   const handleSave = async () => {
     setFeedback(null);
@@ -176,6 +200,98 @@ export function ProfileSettingsScreen({
       </View>
 
       <LegalDocumentsSection />
+
+      <View
+        style={[
+          styles.card,
+          { backgroundColor: colors.bgSurface, borderColor: colors.statusDanger },
+        ]}
+      >
+        <Text style={[styles.dangerTitle, { color: colors.statusDanger }]}>
+          Delete My Account &amp; Data (RA 10173)
+        </Text>
+        <Text style={[styles.dangerBody, { color: colors.textSecondary }]}>
+          Permanently anonymize your personal data, erase credentials, and revoke all active sessions.
+        </Text>
+        <Pressable
+          onPress={() => setShowDeleteModal(true)}
+          accessibilityRole="button"
+          accessibilityLabel="Delete My Account and Data"
+          style={[styles.logoutButton, { borderColor: colors.statusDanger }]}
+        >
+          <Trash2 size={18} color={colors.statusDanger} />
+          <Text style={[styles.logoutText, { color: colors.statusDanger }]}>
+            Delete My Account &amp; Data
+          </Text>
+        </Pressable>
+      </View>
+
+      <Modal
+        visible={showDeleteModal}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowDeleteModal(false)}
+      >
+        <View style={styles.modalBackdrop}>
+          <View
+            style={[
+              styles.modalCard,
+              { backgroundColor: colors.bgSurface, borderColor: colors.borderSubtle },
+            ]}
+          >
+            <Text style={[styles.dangerTitle, { color: colors.statusDanger }]}>
+              Confirm Permanent Erasure
+            </Text>
+            <Text style={[styles.dangerBody, { color: colors.textSecondary }]}>
+              Type DELETE below to permanently anonymize your profile and sign out.
+            </Text>
+            <TextInput
+              value={deleteConfirmText}
+              onChangeText={setDeleteConfirmText}
+              placeholder="Type DELETE"
+              placeholderTextColor={colors.textSecondary}
+              autoCapitalize="characters"
+              style={[
+                styles.confirmInput,
+                {
+                  color: colors.textPrimary,
+                  borderColor: colors.borderSubtle,
+                  backgroundColor: colors.bgCanvas,
+                },
+              ]}
+            />
+            <View style={styles.modalActions}>
+              <Pressable
+                onPress={() => {
+                  setShowDeleteModal(false);
+                  setDeleteConfirmText('');
+                }}
+                accessibilityRole="button"
+                style={[styles.modalBtn, { borderColor: colors.borderSubtle }]}
+              >
+                <Text style={[styles.modalBtnText, { color: colors.textPrimary }]}>Cancel</Text>
+              </Pressable>
+              <Pressable
+                onPress={handleConfirmDelete}
+                disabled={deleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE'}
+                accessibilityRole="button"
+                style={[
+                  styles.modalBtn,
+                  {
+                    backgroundColor: colors.statusDanger,
+                    borderColor: colors.statusDanger,
+                    opacity: deleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE' ? 0.5 : 1,
+                  },
+                ]}
+              >
+                <Text style={styles.primaryButtonText}>
+                  {deleting ? 'Erasing...' : 'Erase Data'}
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeScreen>
   );
 }
@@ -245,6 +361,51 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   logoutText: {
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  dangerTitle: {
+    fontSize: 15,
+    fontWeight: '700',
+  },
+  dangerBody: {
+    marginTop: 6,
+    fontSize: 13,
+    lineHeight: 19,
+  },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(15, 23, 42, 0.6)',
+    justifyContent: 'center',
+    padding: 20,
+  },
+  modalCard: {
+    borderRadius: 16,
+    borderWidth: 1,
+    padding: 20,
+  },
+  confirmInput: {
+    marginTop: 12,
+    minHeight: 46,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    fontSize: 14,
+  },
+  modalActions: {
+    marginTop: 14,
+    flexDirection: 'row',
+    gap: 10,
+  },
+  modalBtn: {
+    flex: 1,
+    minHeight: 46,
+    borderRadius: 10,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  modalBtnText: {
     fontSize: 14,
     fontWeight: '600',
   },
