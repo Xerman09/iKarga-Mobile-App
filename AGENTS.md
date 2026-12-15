@@ -258,7 +258,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 4.5 Phase 4 Testing & Test APK Build
 
-* [ ] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
+* [x] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
 
 * [ ] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
 
