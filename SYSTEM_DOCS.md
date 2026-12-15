@@ -1,7 +1,7 @@
 # iKarga — Driver Mobile App System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.5.0`
+**Current Version:** `0.6.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Mobile-App`
 
 ## 1. Architecture Overview

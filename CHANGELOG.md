@@ -2,6 +2,13 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [0.6.0] - 2026-12-15
+
+### Added
+- Added one-tap **Confirm Price** button on `StationDetailScreen` to refresh station price staleness timestamps.
+- Built `ReportPriceScreen` ("Report / Snap Price Board") supporting camera/gallery capture via `expo-image-picker`, manual price entry, and offline queueing (`offlinePriceReportQueue`).
+- Built `DriverRewardsCard` displaying driver reward points balance and contribution history in `ProfileSettingsScreen`.
+
 ## [0.5.0] - 2026-12-15
 
 ### Added
