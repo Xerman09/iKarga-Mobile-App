@@ -52,8 +52,9 @@ jobs:
         id: find_apk
         run: |
           APK_PATH=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
-          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
-          ls -lh "$APK_PATH"
+          cp "$APK_PATH" iKarga-android.apk
+          echo "apk_path=iKarga-android.apk" >> "$GITHUB_OUTPUT"
+          ls -lh iKarga-android.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
