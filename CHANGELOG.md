@@ -2,6 +2,17 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [0.5.0] - 2026-12-15
+
+### Added
+- Built `LoginScreen`, `RegisterScreen` (explicit RA 10173 opt-in consent), `ProfileSettingsScreen`, `apiClient`, and `AuthContext` storing Sanctum tokens strictly in `expo-secure-store`.
+- Added currency & timezone formatters (`src/utils/formatters.ts`) and persistent Light/Dark theme selection.
+- Implemented foreground GPS location (`locationService`) with searchable Philippine City/Barangay fallback (`LocationSelectorBanner`).
+- Built `NearbyStationsScreen` (toggleable Map & List views, Lowest Nearby highlight, price source & Net Savings badges), `StationFilterSheet` (300ms debounced search), and `StationDetailScreen` (Google Maps & Waze deep links, active PUV promos).
+- Built `LogRefuelScreen` (`Idempotency-Key` header), `SavingsDashboardScreen` (Daily/Monthly/Annual savings), and Expo Push Notifications for weekly Tuesday price advisories.
+- Implemented offline station caching (`stationCache`), offline refuel queue with exponential backoff (`offlineRefuelQueue`), and in-app OTA updates (`OtaUpdateBanner` via `expo-updates`).
+- Added Jest test suites for savings formatting, offline backoff queue retry, and station filter/navigation logic (5 suites, 14 tests passing).
+
 ## [0.1.0] - 2026-12-15
 
 ### Added

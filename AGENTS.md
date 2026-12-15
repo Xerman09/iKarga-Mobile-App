@@ -260,9 +260,9 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Write Jest unit/component tests for savings formatting, offline queue retry, and filter logic. *(Commit upon completion)*
 
-* [ ] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
+* [x] Trigger GitHub Actions Android APK workflow, monitor via `gh run watch`, and verify APK size optimization (`arm64-v8a` + R8). *(Commit upon completion)*
 
-* [ ] **Phase 4 Exit Gate:** All Jest tests pass, APK builds cleanly, commit `v0.5.0`, and run `git push -u origin feat/phase-4-driver-mobile-mvp`.
+* [x] **Phase 4 Exit Gate:** All Jest tests pass, APK builds cleanly, commit `v0.5.0`, and run `git push -u origin feat/phase-4-driver-mobile-mvp`.
 
 ### Phase 5: Crowdsourcing, AI Vision OCR & Moderation (`v0.6.0`)
 

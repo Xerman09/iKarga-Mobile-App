@@ -1,7 +1,7 @@
 # iKarga — Driver Mobile App System Documentation (`SYSTEM_DOCS.md`)
 
 **Product:** iKarga (Powered by USIntellix)
-**Current Version:** `0.1.0`
+**Current Version:** `0.5.0`
 **Repository:** `https://github.com/Xerman09/iKarga-Mobile-App`
 
 ## 1. Architecture Overview
@@ -33,7 +33,23 @@ Configured via Expo config plugin `plugins/withAndroidReleaseOptimization.js` an
 - Resource shrinking (`android.enableShrinkResourcesInReleaseBuilds=true`)
 - `arm64-v8a` ABI split (`reactNativeArchitectures=arm64-v8a`)
 
-## 5. Quality Gates
+## 5. Driver Mobile App MVP Screens & Services (`v0.5.0`)
+
+- **Auth & Preferences (`src/context/AuthContext.tsx`, `src/services/tokenStore.ts`):**
+  - `LoginScreen`, `RegisterScreen` (explicit non-pre-checked RA 10173 consent checkboxes), and `ProfileSettingsScreen` connected to `/api/v1/auth/*` and `/api/v1/me/preferences`.
+  - Sanctum bearer tokens stored exclusively in `expo-secure-store`.
+  - Persistent Light/Dark Mode, Timezone, Currency, and Default Fuel Grade (`src/utils/formatters.ts`).
+- **Geospatial Discovery & Station Detail:**
+  - Foreground GPS (`src/services/locationService.ts`) with searchable City/Barangay fallback (`LocationSelectorBanner`).
+  - `NearbyStationsScreen` (toggleable Map/List views, Lowest Nearby `--status-savings` badge, source badge, freshness timestamp, Net Savings badge), `StationFilterSheet` (`300ms` debounced search), and `StationDetailScreen` (Google Maps / Waze deep links + active PUV promos).
+- **Refuel Logging, Savings & Advisories:**
+  - `LogRefuelScreen` (`POST /api/v1/refuel-logs` with `Idempotency-Key`), `SavingsDashboardScreen` (Daily/Monthly/Annual KPIs), and `src/services/pushNotifications.ts` (Expo Push Notifications for Tuesday price advisories).
+- **Offline-First & In-App OTA:**
+  - `src/services/stationCache.ts` caches nearby & route stations offline.
+  - `src/services/offlineRefuelQueue.ts` queues offline refuels and auto-syncs with exponential backoff.
+  - `src/components/OtaUpdateBanner.tsx` handles in-app OTA downloads and `Updates.reloadAsync()` without external browser redirects.
+
+## 6. Quality Gates
 
 ```bash
 npm run lint
