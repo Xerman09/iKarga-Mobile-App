@@ -244,7 +244,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Build **Log Refuel** screen (station, fuel grade, liters, price/L, odometer) calling `POST /api/v1/refuel-logs` with an `Idempotency-Key` header. *(Commit upon completion)*
 
-* [ ] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
+* [x] Build **My Savings Dashboard** showing Daily, Monthly, and Annual savings vs. area average formatted cleanly in user's currency. *(Commit upon completion)*
 
 * [ ] Integrate Expo Push Notifications for weekly Tuesday price hike/rollback advisories. *(Commit upon completion)*
 
