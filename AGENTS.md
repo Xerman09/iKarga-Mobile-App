@@ -232,7 +232,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 4.2 Nearby Fuel Price Map, List & Detour Calculator (`iKarga-Mobile-App`)
 
-* [ ] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
+* [x] Implement foreground GPS location request with clear rationale and a manual City/Barangay searchable fallback if GPS is denied or unavailable. *(Commit upon completion)*
 
 * [ ] Build **Nearby Stations** screen with toggleable Map View and List View (highlighting Lowest Nearby with `--status-savings`, price source badge, freshness timestamp, and Net Savings badge). *(Commit upon completion)*
 
