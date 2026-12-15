@@ -1,0 +1,16 @@
+appId: com.usintellix.ikarga
+---
+# iKarga Driver Mobile App — Photo Price Submission, Offline Cache Fallback & RA 10173 Settings
+- launchApp
+- tapOn: "Nearby"
+- tapOn: "Confirm Price"
+- tapOn: "Report / Snap Price Board"
+- assertVisible: "Submit Price Report"
+- tapOn: "Capture Price Board"
+- tapOn: "Submit"
+- tapOn: "Profile"
+- assertVisible: "Legal & RA 10173 Privacy"
+- tapOn: "Privacy Policy (RA 10173)"
+- assertVisible: "dpo@ikarga.ph"
+- tapOn: "Close legal document"
+- assertVisible: "Delete My Account & Data"

@@ -1,0 +1,15 @@
+appId: com.usintellix.ikarga
+---
+# iKarga Driver Mobile App — Onboarding, Nearby Lowest-Price Search & Route Filter Flow
+- launchApp
+- assertVisible: "iKarga"
+- tapOn: "Sign In"
+- assertVisible: "Nearby"
+- tapOn: "List"
+- assertVisible: "Lowest Nearby"
+- tapOn: "Filters"
+- tapOn: "Diesel"
+- tapOn: "24/7 Open"
+- tapOn: "Apply Filters"
+- assertVisible: "Net Savings"
+- tapOn: "Navigate"

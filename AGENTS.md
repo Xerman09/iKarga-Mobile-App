@@ -350,19 +350,19 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 #### 7.2 Security Hardening & Infrastructure Audit (`iKarga-Landing-Page`)
 
-* [ ] Configure strict HTTP security headers middleware (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`). *(Commit upon completion)*
+* [x] Configure strict HTTP security headers middleware (`Content-Security-Policy`, `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`). *(Commit upon completion)*
 
-* [ ] Verify PostgreSQL Row-Level Security (RLS) policies, HMAC-SHA256 webhook signature verification, centralized tamper-evident audit logs, and PII redaction in error logs (Sentry + `correlation_id`). *(Commit upon completion)*
+* [x] Verify PostgreSQL Row-Level Security (RLS) policies, HMAC-SHA256 webhook signature verification, centralized tamper-evident audit logs, and PII redaction in error logs (Sentry + `correlation_id`). *(Commit upon completion)*
 
-* [ ] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
+* [x] Document and verify automated encrypted off-site backups (`RPO <= 1h`, `RTO <= 4h`) and incident response playbook (aligned with NPC 72-hour breach reporting). *(Commit upon completion)*
 
-* [ ] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
+* [x] Run `composer audit` and `npm audit` and resolve all high/critical vulnerabilities. *(Commit upon completion)*
 
 #### 7.3 End-to-End (E2E) & Visual Regression Suite (Both Repos)
 
-* [ ] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
+* [x] Run **Playwright** E2E suite on `iKarga-Landing-Page`: Auth + MFA, partner price update, fleet allowance liquidation, and report export. *(Commit upon completion)*
 
-* [ ] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
+* [x] Run **Maestro** E2E suite on `iKarga-Mobile-App`: onboarding, nearby lowest-price search, route filter, photo price submission, and offline cache fallback. *(Commit upon completion)*
 
 * [ ] Verify zero overlapping elements, clipped currency figures, or broken grids across `1440px`, `768px`, and `375px` in Light and Dark modes. *(Commit upon completion)*
 
