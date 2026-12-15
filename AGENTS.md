@@ -238,7 +238,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Add searchable filter sheet: Fuel Grade, Radius, 24/7 Open, Payment Methods, and Amenities (debounce search inputs by `300ms`). *(Commit upon completion)*
 
-* [ ] Build **Station Detail** screen with one-tap navigation launch (Google Maps / Waze) and active PUV promos. *(Commit upon completion)*
+* [x] Build **Station Detail** screen with one-tap navigation launch (Google Maps / Waze) and active PUV promos. *(Commit upon completion)*
 
 #### 4.3 Personal Refuel Log, Savings Tracker & Price Alerts (`iKarga-Mobile-App`)
 
