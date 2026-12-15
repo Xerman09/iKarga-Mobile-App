@@ -228,7 +228,7 @@ You are the autonomous engineering agent for **iKarga**. When instructed to exec
 
 * [x] Store Sanctum bearer tokens strictly in `expo-secure-store`. *(Commit upon completion)*
 
-* [ ] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
+* [x] Implement user-selectable **Timezone**, **Currency**, **Default Fuel Grade**, and **Light/Dark Mode** toggle. *(Commit upon completion)*
 
 #### 4.2 Nearby Fuel Price Map, List & Detour Calculator (`iKarga-Mobile-App`)
 
