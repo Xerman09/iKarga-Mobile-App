@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.13] - 2026-12-19
+
+### Security
+- VULN-040: Set expo.android.allowBackup to false so the Android manifest disables auto backup of app data. (VULN-040)
+
 ## [1.0.12] - 2026-12-19
 
 ### Security
