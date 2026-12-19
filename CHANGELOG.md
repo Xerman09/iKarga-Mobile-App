@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.12] - 2026-12-19
+
+### Security
+- VULN-038: Added an npm override moving minimatch ^10 consumers (including @expo/fingerprint) to 11.0.19, closing the build-time ReDoS and escape() advisories. (VULN-038)
+
 ## [1.0.11] - 2026-12-19
 
 ### Security
