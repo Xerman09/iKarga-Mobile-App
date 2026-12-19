@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProfileSettingsScreen } from '../screens/ProfileSettingsScreen';
-import { apiClient } from '../services/apiClient';
+import { apiClient, buildPriceReportBody } from '../services/apiClient';
 import { ThemeProvider } from '../theme/ThemeContext';
 import { UserProfile } from '../types/api';
 
@@ -99,5 +99,29 @@ describe('Delete My Account wiring', () => {
     expect(init.method).toBe('DELETE');
     expect(init.headers.Authorization).toBe('Bearer token-123');
     expect(JSON.parse(init.body)).toEqual({ confirmation: 'DELETE' });
+  });
+});
+
+describe('Price report request body', () => {
+  const base = {
+    station_id: 7,
+    idempotency_key: 'key-1',
+    submitted_at_iso: '2026-12-19T00:00:00.000Z',
+  };
+
+  it('uploads photo reports as multipart with the image file', () => {
+    const body = buildPriceReportBody({
+      ...base,
+      mode: 'photo',
+      image_uri: 'file:///board.jpg',
+      image_mime_type: 'image/jpeg',
+    });
+    expect(body).toBeInstanceOf(FormData);
+  });
+
+  it('sends manual and confirm reports as JSON', () => {
+    expect(
+      buildPriceReportBody({ ...base, mode: 'confirm', fuel_type: 'diesel', reported_price: 56.4 })
+    ).toEqual({ mode: 'confirm', fuel_type: 'diesel', reported_price: 56.4 });
   });
 });

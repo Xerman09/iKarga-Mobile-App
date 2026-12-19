@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.7] - 2026-12-19
+
+### Fixed
+- Photo price reports now upload the captured image as `multipart/form-data` (`image` field) so the Gemini OCR pipeline receives it. Previously every report was sent as JSON and the photo was dropped, leaving the server with neither an image nor a price.
+
 ## [1.0.6] - 2026-12-19
 
 ### Fixed

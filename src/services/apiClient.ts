@@ -40,9 +40,11 @@ async function request<T>(
     headers?: Record<string, string>;
   } = {}
 ): Promise<ApiEnvelope<T>> {
+  const isMultipart = typeof FormData !== 'undefined' && options.body instanceof FormData;
   const headers: Record<string, string> = {
     Accept: 'application/json',
-    'Content-Type': 'application/json',
+    // Multipart bodies let fetch set the boundary-bearing Content-Type itself.
+    ...(isMultipart ? {} : { 'Content-Type': 'application/json' }),
     ...(options.headers ?? {}),
   };
 
@@ -53,7 +55,12 @@ async function request<T>(
   const response = await fetch(`${getApiBaseUrl()}${path}`, {
     method: options.method ?? 'GET',
     headers,
-    body: options.body !== undefined ? JSON.stringify(options.body) : undefined,
+    body:
+      options.body === undefined
+        ? undefined
+        : isMultipart
+          ? (options.body as FormData)
+          : JSON.stringify(options.body),
   });
 
   const payload = (await response.json()) as ApiEnvelope<T>;
@@ -197,11 +204,33 @@ export const apiClient = {
       headers: {
         'Idempotency-Key': payload.idempotency_key,
       },
-      body: {
-        mode: payload.mode,
-        fuel_type: payload.fuel_type ?? null,
-        reported_price: payload.reported_price ?? null,
-      },
+      body: buildPriceReportBody(payload),
     });
   },
 };
+
+/**
+ * Photo reports must reach the server as multipart so the image file is
+ * actually uploaded; manual and confirm reports stay JSON.
+ */
+export function buildPriceReportBody(payload: PriceReportInput): FormData | Record<string, unknown> {
+  if (payload.mode === 'photo' && payload.image_uri) {
+    const mimeType = payload.image_mime_type ?? 'image/jpeg';
+    const extension = mimeType.split('/')[1] ?? 'jpg';
+    const form = new FormData();
+    form.append('mode', 'photo');
+    // React Native's FormData accepts a { uri, name, type } file descriptor.
+    form.append('image', {
+      uri: payload.image_uri,
+      name: `price-board-${payload.idempotency_key}.${extension}`,
+      type: mimeType,
+    } as unknown as Blob);
+    return form;
+  }
+
+  return {
+    mode: payload.mode,
+    fuel_type: payload.fuel_type ?? null,
+    reported_price: payload.reported_price ?? null,
+  };
+}
