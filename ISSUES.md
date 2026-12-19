@@ -18,3 +18,8 @@ Tracks encountered bugs, workarounds, and pending fixes across sessions.
 - **Status:** Resolved (v1.0.5)
 - **Details:** `App.tsx` never passed `onDeleteAccount` to `ProfileSettingsScreen`, which then fell back to `onLogout`. Users saw the erasure flow complete while their data stayed on the server (RA 10173 gap).
 - **Resolution:** Added `apiClient.deleteAccount` and `AuthContext.deleteAccount`, wired the prop, removed the logout fallback, and covered it in `src/__tests__/accountAndReportWiring.test.tsx`.
+
+### [MOB-004] Confirm Price no-op and unreachable price report screen
+- **Status:** Resolved (v1.0.6)
+- **Details:** `App.tsx` rendered `StationDetailScreen` without `onConfirmPrice` or `onOpenReportPrice`, so Confirm Price did nothing, Snap / Report was hidden, and `ReportPriceScreen` was never mounted. `offlinePriceReportQueue` was also never flushed.
+- **Resolution:** Added `handleSubmitReport` / `handleConfirmPrice`, a report route state, and a queue flush in `fetchNearbyStations`.

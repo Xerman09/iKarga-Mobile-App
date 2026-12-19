@@ -17,13 +17,18 @@ import { LogRefuelScreen } from './src/screens/LogRefuelScreen';
 import { NearbyStationsScreen } from './src/screens/NearbyStationsScreen';
 import { ProfileSettingsScreen } from './src/screens/ProfileSettingsScreen';
 import { RegisterScreen } from './src/screens/RegisterScreen';
+import {
+  ReportPriceScreen,
+  generateReportIdempotencyKey,
+} from './src/screens/ReportPriceScreen';
 import { SavingsDashboardScreen } from './src/screens/SavingsDashboardScreen';
 import { StationDetailScreen } from './src/screens/StationDetailScreen';
-import { apiClient } from './src/services/apiClient';
+import { ApiRequestError, apiClient } from './src/services/apiClient';
 import {
   LocationResolution,
   requestForegroundCoordinates,
 } from './src/services/locationService';
+import { offlinePriceReportQueue } from './src/services/offlinePriceReportQueue';
 import { offlineRefuelQueue } from './src/services/offlineRefuelQueue';
 import {
   configureNotificationHandler,
@@ -31,7 +36,13 @@ import {
 } from './src/services/pushNotifications';
 import { stationCache } from './src/services/stationCache';
 import { ThemeProvider, useTheme } from './src/theme/ThemeContext';
-import { RefuelLogInput, StationDetail, StationSummary } from './src/types/api';
+import {
+  FuelGrade,
+  PriceReportInput,
+  RefuelLogInput,
+  StationDetail,
+  StationSummary,
+} from './src/types/api';
 import {
   DEFAULT_STATION_FILTERS,
   StationFilterState,
@@ -69,6 +80,7 @@ function AuthenticatedApp() {
   const [isOffline, setIsOffline] = useState(false);
 
   const [selectedDetail, setSelectedDetail] = useState<StationDetail | null>(null);
+  const [reportStation, setReportStation] = useState<StationDetail | null>(null);
   const [refuelStationId, setRefuelStationId] = useState<number | null>(null);
   const [refuelLogs, setRefuelLogs] = useState<RefuelLogInput[]>([]);
 
@@ -102,6 +114,9 @@ function AuthenticatedApp() {
       if (token) {
         await offlineRefuelQueue.flush((payload) =>
           apiClient.createRefuelLog(token, payload)
+        );
+        await offlinePriceReportQueue.flush((payload) =>
+          apiClient.submitPriceReport(token, payload)
         );
       }
     } catch (err) {
@@ -183,6 +198,56 @@ function AuthenticatedApp() {
     [token]
   );
 
+  const handleSubmitReport = useCallback(
+    async (
+      payload: PriceReportInput
+    ): Promise<{ queuedOffline: boolean; status: string; pointsAwarded: number }> => {
+      if (!token) {
+        await offlinePriceReportQueue.enqueue(payload);
+        setIsOffline(true);
+        return { queuedOffline: true, status: 'pending', pointsAwarded: 0 };
+      }
+
+      try {
+        const res = await apiClient.submitPriceReport(token, payload);
+        return {
+          queuedOffline: false,
+          status: res.data?.status ?? 'pending',
+          pointsAwarded: res.data?.points_awarded ?? 0,
+        };
+      } catch (err) {
+        // The server rejected the report (validation, rate limit): show the
+        // reason instead of queueing a request that will keep failing.
+        if (err instanceof ApiRequestError) {
+          throw err;
+        }
+        await offlinePriceReportQueue.enqueue(payload);
+        setIsOffline(true);
+        return { queuedOffline: true, status: 'pending', pointsAwarded: 0 };
+      }
+    },
+    [token]
+  );
+
+  const handleConfirmPrice = useCallback(
+    async (station: StationDetail, fuelType: FuelGrade, price: number) => {
+      const result = await handleSubmitReport({
+        station_id: station.id,
+        station_name: station.name,
+        mode: 'confirm',
+        fuel_type: fuelType,
+        reported_price: price,
+        idempotency_key: generateReportIdempotencyKey(),
+        submitted_at_iso: new Date().toISOString(),
+      });
+      if (result.queuedOffline) {
+        // StationDetailScreen shows its "queued for sync" note on rejection.
+        throw new Error('Queued offline.');
+      }
+    },
+    [handleSubmitReport]
+  );
+
   const handleSubmitRefuel = useCallback(
     async (payload: RefuelLogInput): Promise<{ queuedOffline: boolean }> => {
       setRefuelLogs((prev) => [payload, ...prev]);
@@ -217,7 +282,13 @@ function AuthenticatedApp() {
       <StatusBar style={isDark ? 'light' : 'dark'} />
 
       <View style={styles.body}>
-        {selectedDetail ? (
+        {reportStation ? (
+          <ReportPriceScreen
+            station={reportStation}
+            onBack={() => setReportStation(null)}
+            onSubmitReport={handleSubmitReport}
+          />
+        ) : selectedDetail ? (
           <StationDetailScreen
             station={selectedDetail}
             onBack={() => setSelectedDetail(null)}
@@ -226,6 +297,8 @@ function AuthenticatedApp() {
               setSelectedDetail(null);
               setActiveTab('refuel');
             }}
+            onConfirmPrice={handleConfirmPrice}
+            onOpenReportPrice={(detail) => setReportStation(detail)}
           />
         ) : activeTab === 'nearby' ? (
           <NearbyStationsScreen
@@ -289,12 +362,13 @@ function AuthenticatedApp() {
           ] as const
         ).map((tab) => {
           const Icon = tab.icon;
-          const active = activeTab === tab.key && !selectedDetail;
+          const active = activeTab === tab.key && !selectedDetail && !reportStation;
           return (
             <Pressable
               key={tab.key}
               onPress={() => {
                 setSelectedDetail(null);
+                setReportStation(null);
                 setActiveTab(tab.key);
               }}
               accessibilityRole="tab"

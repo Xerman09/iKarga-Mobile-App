@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.6] - 2026-12-19
+
+### Fixed
+- Station Detail **Confirm Price** now submits a `confirm` price report (queued offline when disconnected) instead of silently doing nothing, and **Snap / Report** now appears and opens `ReportPriceScreen`, which was previously unreachable. Queued price reports now sync alongside queued refuel logs; server-rejected reports surface their error instead of being queued.
+
 ## [1.0.5] - 2026-12-19
 
 ### Fixed
