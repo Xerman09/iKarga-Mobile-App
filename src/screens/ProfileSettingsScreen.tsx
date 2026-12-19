@@ -46,7 +46,7 @@ export interface ProfileSettingsScreenProps {
     default_fuel_type: FuelGrade;
   }) => Promise<void>;
   onLogout: () => Promise<void>;
-  onDeleteAccount?: () => Promise<void>;
+  onDeleteAccount?: (password: string) => Promise<void>;
 }
 
 export function ProfileSettingsScreen({
@@ -67,11 +67,15 @@ export function ProfileSettingsScreen({
   const [feedback, setFeedback] = useState<string | null>(null);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deletePassword, setDeletePassword] = useState('');
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
+  const canConfirmDelete =
+    deleteConfirmText.trim().toUpperCase() === 'DELETE' && deletePassword.length > 0;
+
   const handleConfirmDelete = async () => {
-    if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') {
+    if (deleteConfirmText.trim().toUpperCase() !== 'DELETE' || deletePassword.length === 0) {
       return;
     }
     setDeleting(true);
@@ -80,7 +84,7 @@ export function ProfileSettingsScreen({
       if (!onDeleteAccount) {
         throw new Error('Account deletion is unavailable right now. Please try again later.');
       }
-      await onDeleteAccount();
+      await onDeleteAccount(deletePassword);
       setShowDeleteModal(false);
     } catch (err) {
       setDeleteError(err instanceof Error ? err.message : 'Unable to erase account.');
@@ -244,7 +248,7 @@ export function ProfileSettingsScreen({
               Confirm Permanent Erasure
             </Text>
             <Text style={[styles.dangerBody, { color: colors.textSecondary }]}>
-              Type DELETE below to permanently anonymize your profile and sign out.
+              Type DELETE and enter your password to permanently anonymize your profile and sign out.
             </Text>
             <TextInput
               value={deleteConfirmText}
@@ -252,6 +256,24 @@ export function ProfileSettingsScreen({
               placeholder="Type DELETE"
               placeholderTextColor={colors.textSecondary}
               autoCapitalize="characters"
+              style={[
+                styles.confirmInput,
+                {
+                  color: colors.textPrimary,
+                  borderColor: colors.borderSubtle,
+                  backgroundColor: colors.bgCanvas,
+                },
+              ]}
+            />
+            <TextInput
+              value={deletePassword}
+              onChangeText={setDeletePassword}
+              placeholder="Current password"
+              placeholderTextColor={colors.textSecondary}
+              secureTextEntry
+              autoCapitalize="none"
+              autoComplete="current-password"
+              accessibilityLabel="Current password"
               style={[
                 styles.confirmInput,
                 {
@@ -274,6 +296,7 @@ export function ProfileSettingsScreen({
                 onPress={() => {
                   setShowDeleteModal(false);
                   setDeleteConfirmText('');
+                  setDeletePassword('');
                   setDeleteError(null);
                 }}
                 accessibilityRole="button"
@@ -283,14 +306,14 @@ export function ProfileSettingsScreen({
               </Pressable>
               <Pressable
                 onPress={handleConfirmDelete}
-                disabled={deleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE'}
+                disabled={deleting || !canConfirmDelete}
                 accessibilityRole="button"
                 style={[
                   styles.modalBtn,
                   {
                     backgroundColor: colors.statusDanger,
                     borderColor: colors.statusDanger,
-                    opacity: deleting || deleteConfirmText.trim().toUpperCase() !== 'DELETE' ? 0.5 : 1,
+                    opacity: deleting || !canConfirmDelete ? 0.5 : 1,
                   },
                 ]}
               >

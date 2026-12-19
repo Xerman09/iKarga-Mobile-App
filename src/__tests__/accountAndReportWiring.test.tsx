@@ -42,6 +42,7 @@ function renderProfile(props: {
 async function confirmErasure(screen: Awaited<ReturnType<typeof renderProfile>>) {
   await fireEvent.press(screen.getByLabelText('Delete My Account and Data'));
   await fireEvent.changeText(screen.getByPlaceholderText('Type DELETE'), 'DELETE');
+  await fireEvent.changeText(screen.getByPlaceholderText('Current password'), 'DriverPass123');
   await fireEvent.press(screen.getByText('Erase Data'));
 }
 
@@ -53,7 +54,7 @@ describe('Delete My Account wiring', () => {
 
     await confirmErasure(screen);
 
-    await waitFor(() => expect(onDeleteAccount).toHaveBeenCalledTimes(1));
+    await waitFor(() => expect(onDeleteAccount).toHaveBeenCalledWith('DriverPass123'));
     expect(onLogout).not.toHaveBeenCalled();
   });
 
@@ -89,7 +90,7 @@ describe('Delete My Account wiring', () => {
     globalThis.fetch = fetchMock as unknown as typeof fetch;
 
     try {
-      await apiClient.deleteAccount('token-123');
+      await apiClient.deleteAccount('token-123', 'DriverPass123');
     } finally {
       globalThis.fetch = originalFetch;
     }
@@ -98,7 +99,7 @@ describe('Delete My Account wiring', () => {
     expect(String(url)).toMatch(/\/me$/);
     expect(init.method).toBe('DELETE');
     expect(init.headers.Authorization).toBe('Bearer token-123');
-    expect(JSON.parse(init.body)).toEqual({ confirmation: 'DELETE' });
+    expect(JSON.parse(init.body)).toEqual({ confirmation: 'DELETE', password: 'DriverPass123' });
   });
 });
 

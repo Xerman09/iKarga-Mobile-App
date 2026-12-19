@@ -20,7 +20,7 @@ interface AuthContextValue {
     default_fuel_type: FuelGrade;
   }) => Promise<void>;
   logout: () => Promise<void>;
-  deleteAccount: () => Promise<void>;
+  deleteAccount: (password: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -123,12 +123,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [token]);
 
-  const deleteAccount = useCallback(async () => {
+  const deleteAccount = useCallback(async (password: string) => {
     if (!token) {
       throw new Error('Not authenticated.');
     }
     // Errors propagate so the UI never reports an erasure that did not happen.
-    await apiClient.deleteAccount(token);
+    await apiClient.deleteAccount(token, password);
     await tokenStore.clearToken();
     setToken(null);
     setUser(null);

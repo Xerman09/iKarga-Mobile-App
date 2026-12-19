@@ -129,11 +129,11 @@ export const apiClient = {
     });
   },
 
-  deleteAccount(token: string) {
+  deleteAccount(token: string, password: string) {
     return request<{ erased: boolean; message: string }>('/me', {
       method: 'DELETE',
       token,
-      body: { confirmation: 'DELETE' },
+      body: { confirmation: 'DELETE', password },
     });
   },
 

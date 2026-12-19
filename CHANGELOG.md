@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.8] - 2026-12-19
+
+### Security
+- VULN-007: Delete My Account now asks for the current password and sends it with `DELETE /me`, matching the backend re-authentication requirement (iKarga-Landing-Page 1.0.8).
+
 ## [1.0.7] - 2026-12-19
 
 ### Fixed
