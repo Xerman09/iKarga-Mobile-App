@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.9] - 2026-12-19
+
+### Security
+- VULN-009: `softprops/action-gh-release` in the Android APK release workflow is pinned to commit SHA (v2.6.2), and Dependabot keeps GitHub Actions pins current.
+
 ## [1.0.8] - 2026-12-19
 
 ### Security
