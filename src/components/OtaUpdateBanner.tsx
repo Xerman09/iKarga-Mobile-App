@@ -4,6 +4,7 @@ import * as Updates from 'expo-updates';
 import { DownloadCloud, RefreshCw, X } from 'lucide-react-native';
 import appConfig from '../../app.json';
 import { getApiBaseUrl } from '../services/apiClient';
+import { ensureSslPinning } from '../services/sslPinning';
 import { useTheme } from '../theme/ThemeContext';
 import { isNewerVersion } from '../utils/semver';
 
@@ -60,6 +61,7 @@ export function OtaUpdateBanner({ initialAvailable }: OtaUpdateBannerProps = {})
       // 2. Check backend version endpoint for newer release builds
       if (!__DEV__) {
         try {
+          await ensureSslPinning(getApiBaseUrl());
           const resp = await fetch(`${getApiBaseUrl()}/app/version`, {
             headers: { Accept: 'application/json' },
           });

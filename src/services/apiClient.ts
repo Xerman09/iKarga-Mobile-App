@@ -9,6 +9,7 @@ import {
   StationSummary,
   UserProfile,
 } from '../types/api';
+import { ensureSslPinning } from './sslPinning';
 
 const DEFAULT_API_BASE = 'https://ikarga.usintellix.com/api/v1';
 
@@ -51,6 +52,8 @@ async function request<T>(
   if (options.token) {
     headers.Authorization = `Bearer ${options.token}`;
   }
+
+  await ensureSslPinning(getApiBaseUrl());
 
   const response = await fetch(`${getApiBaseUrl()}${path}`, {
     method: options.method ?? 'GET',

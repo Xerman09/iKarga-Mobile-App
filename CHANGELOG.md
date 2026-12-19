@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.14] - 2026-12-19
+
+### Security
+- VULN-037: Pin the Let's Encrypt ISRG root keys (Root YR, X1, X2 backup) for ikarga.usintellix.com via react-native-ssl-public-key-pinning; fails open outside production, in Expo Go, when EXPO_PUBLIC_SSL_PINNING=off, or after 2028-06-30. Requires a new native build. (VULN-037)
+
 ## [1.0.13] - 2026-12-19
 
 ### Security
