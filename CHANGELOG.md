@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.10] - 2026-12-19
+
+### Security
+- VULN-030: Added an npm override forcing css-what ^8.1.0 under react-native-svg and lucide-react-native, closing the CSS selector injection and stack overflow advisories. (VULN-030)
+
 ## [1.0.9] - 2026-12-19
 
 ### Security
