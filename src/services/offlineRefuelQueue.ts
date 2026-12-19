@@ -1,5 +1,5 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { RefuelLogInput } from '../types/api';
+import { secureQueueStorage } from './secureQueueStorage';
 
 const OFFLINE_QUEUE_KEY = 'ikarga_offline_refuel_queue_v1';
 
@@ -28,7 +28,7 @@ export function computeBackoffDelayMs(
 export const offlineRefuelQueue = {
   async getAll(): Promise<QueuedRefuelItem[]> {
     try {
-      const raw = await AsyncStorage.getItem(OFFLINE_QUEUE_KEY);
+      const raw = await secureQueueStorage.getItem(OFFLINE_QUEUE_KEY);
       if (!raw) {
         return [];
       }
@@ -39,7 +39,7 @@ export const offlineRefuelQueue = {
   },
 
   async saveAll(items: QueuedRefuelItem[]): Promise<void> {
-    await AsyncStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(items));
+    await secureQueueStorage.setItem(OFFLINE_QUEUE_KEY, JSON.stringify(items));
   },
 
   async enqueue(payload: RefuelLogInput, nowMs: number = Date.now()): Promise<QueuedRefuelItem[]> {

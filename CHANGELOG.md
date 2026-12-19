@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.11] - 2026-12-19
+
+### Security
+- VULN-031: Offline refuel and price report queues now live in expo-secure-store (chunked, AFTER_FIRST_UNLOCK) instead of plaintext AsyncStorage, with one-time migration of legacy queues. (VULN-031)
+
 ## [1.0.10] - 2026-12-19
 
 ### Security

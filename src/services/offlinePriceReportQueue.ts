@@ -1,6 +1,6 @@
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { PriceReportInput } from '../types/api';
 import { computeBackoffDelayMs } from './offlineRefuelQueue';
+import { secureQueueStorage } from './secureQueueStorage';
 
 const OFFLINE_PRICE_REPORTS_KEY = 'ikarga_offline_price_reports_v1';
 
@@ -13,7 +13,7 @@ export interface QueuedPriceReport {
 export const offlinePriceReportQueue = {
   async getAll(): Promise<QueuedPriceReport[]> {
     try {
-      const raw = await AsyncStorage.getItem(OFFLINE_PRICE_REPORTS_KEY);
+      const raw = await secureQueueStorage.getItem(OFFLINE_PRICE_REPORTS_KEY);
       if (!raw) {
         return [];
       }
@@ -24,7 +24,7 @@ export const offlinePriceReportQueue = {
   },
 
   async saveAll(items: QueuedPriceReport[]): Promise<void> {
-    await AsyncStorage.setItem(OFFLINE_PRICE_REPORTS_KEY, JSON.stringify(items));
+    await secureQueueStorage.setItem(OFFLINE_PRICE_REPORTS_KEY, JSON.stringify(items));
   },
 
   async enqueue(
