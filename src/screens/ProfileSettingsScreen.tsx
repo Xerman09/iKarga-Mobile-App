@@ -68,21 +68,22 @@ export function ProfileSettingsScreen({
   const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
   const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const handleConfirmDelete = async () => {
     if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') {
       return;
     }
     setDeleting(true);
+    setDeleteError(null);
     try {
-      if (onDeleteAccount) {
-        await onDeleteAccount();
-      } else {
-        await onLogout();
+      if (!onDeleteAccount) {
+        throw new Error('Account deletion is unavailable right now. Please try again later.');
       }
+      await onDeleteAccount();
       setShowDeleteModal(false);
     } catch (err) {
-      setFeedback(err instanceof Error ? err.message : 'Unable to erase account.');
+      setDeleteError(err instanceof Error ? err.message : 'Unable to erase account.');
     } finally {
       setDeleting(false);
     }
@@ -260,11 +261,20 @@ export function ProfileSettingsScreen({
                 },
               ]}
             />
+            {deleteError ? (
+              <Text
+                accessibilityRole="alert"
+                style={[styles.dangerBody, { color: colors.statusDanger }]}
+              >
+                {deleteError}
+              </Text>
+            ) : null}
             <View style={styles.modalActions}>
               <Pressable
                 onPress={() => {
                   setShowDeleteModal(false);
                   setDeleteConfirmText('');
+                  setDeleteError(null);
                 }}
                 accessibilityRole="button"
                 style={[styles.modalBtn, { borderColor: colors.borderSubtle }]}

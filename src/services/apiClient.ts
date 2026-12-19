@@ -122,6 +122,14 @@ export const apiClient = {
     });
   },
 
+  deleteAccount(token: string) {
+    return request<{ erased: boolean; message: string }>('/me', {
+      method: 'DELETE',
+      token,
+      body: { confirmation: 'DELETE' },
+    });
+  },
+
   getNearbyStations(
     params: {
       lat: number;

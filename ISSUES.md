@@ -13,3 +13,8 @@ Tracks encountered bugs, workarounds, and pending fixes across sessions.
 - **Status:** Open (Environment setup)
 - **Details:** `gh` CLI is not currently in the local Windows `PATH` for triggering/watching GitHub Actions APK workflows directly from the terminal.
 - **Workaround:** Workflows can be triggered via GitHub UI or tags (`git tag vX.Y.Z && git push origin --tags`) until `gh` is installed.
+
+### [MOB-003] Delete My Account only logged the user out
+- **Status:** Resolved (v1.0.5)
+- **Details:** `App.tsx` never passed `onDeleteAccount` to `ProfileSettingsScreen`, which then fell back to `onLogout`. Users saw the erasure flow complete while their data stayed on the server (RA 10173 gap).
+- **Resolution:** Added `apiClient.deleteAccount` and `AuthContext.deleteAccount`, wired the prop, removed the logout fallback, and covered it in `src/__tests__/accountAndReportWiring.test.tsx`.

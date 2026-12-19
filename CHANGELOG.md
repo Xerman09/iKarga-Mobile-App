@@ -2,6 +2,11 @@
 
 All notable changes to **iKarga-Mobile-App** are documented in this file.
 
+## [1.0.5] - 2026-12-19
+
+### Fixed
+- Delete My Account & Data now calls `DELETE /api/v1/me` with the `DELETE` confirmation and only signs out after the server confirms erasure. Previously the app never passed the delete handler, so "Erase Data" fell back to a plain logout and no data was anonymized. Erasure failures now show inside the confirmation modal.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

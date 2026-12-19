@@ -43,7 +43,7 @@ type TabKey = 'nearby' | 'refuel' | 'savings' | 'profile';
 
 function AuthenticatedApp() {
   const { colors, isDark } = useTheme();
-  const { token, user, updatePreferences, logout } = useAuth();
+  const { token, user, updatePreferences, logout, deleteAccount } = useAuth();
 
   const [activeTab, setActiveTab] = useState<TabKey>('nearby');
   const [filters, setFilters] = useState<StationFilterState>({
@@ -268,6 +268,7 @@ function AuthenticatedApp() {
             user={user}
             onSavePreferences={updatePreferences}
             onLogout={logout}
+            onDeleteAccount={deleteAccount}
           />
         )}
       </View>

@@ -20,6 +20,7 @@ interface AuthContextValue {
     default_fuel_type: FuelGrade;
   }) => Promise<void>;
   logout: () => Promise<void>;
+  deleteAccount: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
@@ -122,6 +123,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [token]);
 
+  const deleteAccount = useCallback(async () => {
+    if (!token) {
+      throw new Error('Not authenticated.');
+    }
+    // Errors propagate so the UI never reports an erasure that did not happen.
+    await apiClient.deleteAccount(token);
+    await tokenStore.clearToken();
+    setToken(null);
+    setUser(null);
+  }, [token]);
+
   const value = useMemo<AuthContextValue>(
     () => ({
       token,
@@ -131,8 +143,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       register,
       updatePreferences,
       logout,
+      deleteAccount,
     }),
-    [token, user, loading, login, register, updatePreferences, logout]
+    [token, user, loading, login, register, updatePreferences, logout, deleteAccount]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
